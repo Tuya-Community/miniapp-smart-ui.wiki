@@ -216,3 +216,17 @@ export default function getSmartUICompTheme(config: themeConfig) {
   } as Partial<ThemeVars>;
 }
 ```
+
+* ./types/theme.ts
+```ts
+export interface themeConfig {
+  themeData: {
+    fontColor: string;
+    background: string;
+    themeColor: string;
+    borderColor: string;
+  };
+  type: string;
+}
+```
+
