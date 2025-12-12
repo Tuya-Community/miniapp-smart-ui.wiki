@@ -36,7 +36,7 @@ export default function Demo() {
 
 ## 2.2. 局部修改的组件的主题 `v2.8.0`
 
-在某些场景下我们需要局部应用相反的组件主题时;比如在黑色主题下，希望展示白色的 Dialog 弹框，可以利用 ConfigProvider 组件包裹需要修改主题的组件，利用theme属性`v2.8.0开始支持`一键修改组件主题
+在某些场景下我们需要局部应用相反的组件主题时;比如在黑色主题下，希望展示白色的 Dialog 弹框，可以利用 ConfigProvider 组件包裹需要修改主题的组件，利用theme属性`v2.8.0 开始支持`一键修改组件主题
 
 ```tsx
 import React from 'react';
@@ -65,7 +65,7 @@ export default function Demo() {
 
 # 3. 项目全局使用
 
-## 3.1. 统一的全局修改样式组件
+## 3.1. 全局修改样式组件
 在项目中ConfigProvider组件还可以根据主题去全局设置所有SmartUI的主题样式：  
 
 书写一个 GlobalThemeProvider 组件 包裹住所有的Page  
@@ -229,4 +229,101 @@ export interface themeConfig {
   type: string;
 }
 ```
+
+## 3.1. 全局设置组件主题
+
+### 3.1.1 global.config.ts 配置 darkmode
+[darkmode](https://developer.tuya.com/cn/miniapp/develop/miniapp/framework/app/app-json) 属性可以让小程序应用APP的不同主题样式变量；比如我们希望整个项目应用APP的黑色主题，则可以设置 `darkmode: 'dark'`,此时SmartUI的主题样式也会变成深色
+
+* global.config.ts
+```ts
+import { GlobalConfig } from '@ray-js/types';
+
+export const tuya = {
+  themeLocation: 'theme.json',
+  window: {
+    backgroundColor: '--app-B1',
+    navigationBarTitleText: '',
+    navigationBarBackgroundColor: '--app-B2',
+    navigationBarTextStyle: '--app-B2-N1',
+    custom: true,
+  },
+  functionalPages: {
+    // 设备详情功能页，若未自定义实现设备详情界面，该项为必填配置，不可删除。
+    settings: {
+      appid: 'tycryc71qaug8at6yt',
+      entryCode: 'entrye0n05idydmmfv',
+    },
+  },
+  darkmode: 'dark',
+};
+
+const globalConfig: GlobalConfig = {
+  basename: '',
+};
+
+export default globalConfig;
+```
+
+此时所有的 `root[theme='dark']` 内的样式也都会生效
+```less
+:root {
+  &[theme='dark'] {
+    --button-default-background-color: red;
+  }
+}
+```
+
+### ConfigProvider 强制设置主题
+
+但是跟随APP主题会有一些问题，APP的变量是可以用户自定义配置的，部分OEM APP会配置成不管是深色还是浅色主题都是比较偏深色的样式；如果此时有一个浅色的通用面板，并且设置了darkmode属性为`light`实际的SmartUI组件呈现的样式也会是偏深色的，这个时候就可以利用 ConfigProvider 的 theme `v2.8.0 开始支持` 强制设置为浅色主题，其是依据涂鸦APP的浅色主题变量值，强制设置公共颜色变量。  
+
+* composeLayout.tsx
+```tsx
+import React, { Component } from 'react';
+import { Provider } from 'react-redux';
+import RayErrorCatch from '@ray-js/ray-error-catch';
+import { ConfigProvider } from '@ray-js/smart-ui';
+import { devices, dpKit } from './devices';
+import store from './redux';
+import './styles/index.less';
+
+interface Props {
+  devInfo: DevInfo;
+  extraInfo?: Record<string, any>;
+}
+
+interface State {
+  devInfo: DevInfo;
+}
+const composeLayout = (SubComp: React.ComponentType<any>) => {
+  return class PanelComponent extends Component<Props, State> {
+    async onLaunch(object: any) {
+      console.log('=== App onLaunch', object);
+      devices.common.init();
+      devices.common.onInitialized(device => {
+        dpKit.init(device);
+      });
+    }
+
+    render() {
+      const { extraInfo } = this.props;
+
+      return (
+        <RayErrorCatch>
+          {/* @ts-ignore */}
+          <Provider store={store}>
+            <ConfigProvider theme="light">
+              <SubComp extraInfo={extraInfo} {...this.props} />
+            </ConfigProvider>
+          </Provider>
+        </RayErrorCatch>
+      );
+    }
+  };
+};
+
+export default composeLayout;
+```
+
 
