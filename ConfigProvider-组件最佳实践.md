@@ -1,10 +1,12 @@
 # 1. 前言
 在使用 SmartUI 组件开发时往往会涉及到很多组件样式的修改，通过全局覆盖 Class 或者使用 CSS module 局部覆盖都会有些繁琐；不过 SmartUI 提供了丰富的 CSS 变量来方便的辅助修改主题，为此我们开发了 ConfigProvider 组件来支持和方便开发者使用。
 
-# 2. 基本使用
+# 2. SmartUI 组件主题的默认行为
+
+# 3. 基本使用
 简单的 Demo 示例可以参考 [官网 ConfigProvider](https://developer.tuya.com/material/smartui?comId=config-provider)； 
 
-## 2.1. 动态修改颜色
+## 3.1. 动态修改颜色
 利用 ConfigProvider 组件可以轻松实现 state 状态动态控制组件的样式
 ```tsx
 import React, { useState } from 'react';
@@ -34,7 +36,7 @@ export default function Demo() {
 }
 ```
 
-## 2.2. 局部修改组件主题
+## 3.2. 局部修改组件主题
 
 在某些场景下我们需要局部应用相反的组件主题时;比如在黑色主题下，希望展示白色的 Dialog 弹框，可以利用 ConfigProvider 组件包裹需要修改主题的组件，利用 theme`v2.8.0 开始支持` 属性一键修改组件主题
 
@@ -63,7 +65,7 @@ export default function Demo() {
 }
 ```
 
-# 3. 项目全局使用
+# 4. 项目全局使用
 
 ## 3.1. 全局修改样式组件
 在项目中 ConfigProvider 组件还可以根据主题去全局设置所有 SmartUI 组件主题样式：  
@@ -234,9 +236,9 @@ export interface themeConfig {
 }
 ```
 
-## 3.1. 全局设置组件主题
+## 4.2. 全局设置组件主题
 
-### 3.1.1. global.config.ts 配置 darkmode
+### 4.2.1. global.config.ts 配置 darkmode
 [darkmode](https://developer.tuya.com/cn/miniapp/develop/miniapp/framework/app/app-json) 属性可以让小程序应用APP的不同主题样式变量；比如我们希望整个项目应用APP的深色主题，则可以设置 `darkmode: 'dark'`，此时SmartUI的主题样式也会变成深色。
 
 * global.config.ts
@@ -278,7 +280,7 @@ export default globalConfig;
 }
 ```
 
-### 3.1.2. ConfigProvider 强制设置主题
+### 4.2.2. ConfigProvider 强制设置主题
 
 但是跟随APP主题会有一些问题，APP 的变量是可以用户自定义配置的，部分 OEM APP 会配置成不管是深色还是浅色主题都是比较偏深色的样式。  
 如果此时有一个浅色的通用面板，并且设置了 darkmode 属性为 `light`，但是因为APP的浅色主题变量也是偏深色所以实际的 SmartUI 组件呈现的样式会是偏深色的。  
@@ -332,7 +334,7 @@ const composeLayout = (SubComp: React.ComponentType<any>) => {
 export default composeLayout;
 ```
 
-# 4. ConfigProvider theme 变量实际值
+# 5. ConfigProvider theme 变量实际值
 * light
 ```
     --app-B1: rgba(246, 247, 251, 1);
