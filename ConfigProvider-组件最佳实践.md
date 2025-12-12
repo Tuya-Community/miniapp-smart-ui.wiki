@@ -237,7 +237,7 @@ export interface themeConfig {
 ## 3.1. 全局设置组件主题
 
 ### 3.1.1. global.config.ts 配置 darkmode
-[darkmode](https://developer.tuya.com/cn/miniapp/develop/miniapp/framework/app/app-json) 属性可以让小程序应用APP的不同主题样式变量；比如我们希望整个项目应用APP的黑色主题，则可以设置 `darkmode: 'dark'`，此时SmartUI的主题样式也会变成深色。
+[darkmode](https://developer.tuya.com/cn/miniapp/develop/miniapp/framework/app/app-json) 属性可以让小程序应用APP的不同主题样式变量；比如我们希望整个项目应用APP的深色主题，则可以设置 `darkmode: 'dark'`，此时SmartUI的主题样式也会变成深色。
 
 * global.config.ts
 ```ts
