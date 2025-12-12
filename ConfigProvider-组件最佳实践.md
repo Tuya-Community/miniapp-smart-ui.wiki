@@ -1,7 +1,24 @@
 # 1. 前言
-在使用 SmartUI 组件开发时往往会涉及到很多组件样式的修改，通过全局覆盖 Class 或者使用 CSS module 局部覆盖都会有些繁琐；不过 SmartUI 提供了丰富的 CSS 变量来方便的辅助修改主题，为此我们开发了 ConfigProvider 组件来支持和方便开发者使用。
+在使用 SmartUI 组件库开发时往往会涉及到组件样式的修改，通过全局覆盖 Class 或者局部 CSS module 覆盖都会有些繁琐；不过 SmartUI 提供了丰富的 CSS 变量来辅助修改主题，为此我们开发了 ConfigProvider 组件提供更方便修改方式。
 
-# 2. SmartUI 组件主题的默认行为
+# 2. SmartUI 主题默认行为
+
+APP 会默认注入全局的 CSS 变量到小程序, 通过 `usePanelConfig` API 可以获取到当前小程序所主题的主题变量
+```tsx
+import React from 'react';
+import { View } from '@ray-js/ray';
+import { usePanelConfig } from '@ray-js/panel-sdk';
+
+export default function Demo() {
+  const panelConfig = usePanelConfig();
+  console.log(panelConfig, '--panelConfig');
+  return <View />;
+}
+```
+
+如下图 usePanelConfig 的返回值 themeInfo 对象内的就是当前 APP 注入的全局 CSS 变量  
+<img width="749" height="203" alt="image" src="https://github.com/user-attachments/assets/fb0087c5-6257-48ac-987f-d9e8b2a923d4" />
+
 
 # 3. 基本使用
 简单的 Demo 示例可以参考 [官网 ConfigProvider](https://developer.tuya.com/material/smartui?comId=config-provider)； 
