@@ -236,7 +236,7 @@ export interface themeConfig {
 
 ## 3.1. 全局设置组件主题
 
-### 3.1.1 global.config.ts 配置 darkmode
+### 3.1.1. global.config.ts 配置 darkmode
 [darkmode](https://developer.tuya.com/cn/miniapp/develop/miniapp/framework/app/app-json) 属性可以让小程序应用APP的不同主题样式变量；比如我们希望整个项目应用APP的黑色主题，则可以设置 `darkmode: 'dark'`，此时SmartUI的主题样式也会变成深色。
 
 * global.config.ts
@@ -278,7 +278,7 @@ export default globalConfig;
 }
 ```
 
-### ConfigProvider 强制设置主题
+### 3.1.2. ConfigProvider 强制设置主题
 
 但是跟随APP主题会有一些问题，APP 的变量是可以用户自定义配置的，部分 OEM APP 会配置成不管是深色还是浅色主题都是比较偏深色的样式；如果此时有一个浅色的通用面板，并且设置了 darkmode 属性为 `light`，但是实际的 SmartUI 组件呈现的样式会是偏深色的，这个时候就可以利用 ConfigProvider 的 theme `v2.8.0 开始支持` 属性强制设置为浅色主题，其是依据官方的 涂鸦APP 的浅色主题变量值，强制设置公共颜色变量。  
 
@@ -330,7 +330,7 @@ const composeLayout = (SubComp: React.ComponentType<any>) => {
 export default composeLayout;
 ```
 
-### theme 变量实际值
+# 4. ConfigProvider theme 变量实际值
 * light
 ```
     --app-B1: rgba(246, 247, 251, 1);
