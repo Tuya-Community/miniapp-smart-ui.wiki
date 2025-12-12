@@ -1,5 +1,5 @@
-# 1. 前沿
-在使用 SmartUI 组件开发时往往会涉及到很多组件样式的修改，通过全局覆盖Class或者使用CSS module局部覆盖都会有些繁琐；不过 SmartUI 提供了丰富的 CSS 变量来方便的辅助修改主题，为此我们开发了 ConfigProvider 组件来支持和方便开发者使用。
+# 1. 前言
+在使用 SmartUI 组件开发时往往会涉及到很多组件样式的修改，通过全局覆盖 Class 或者使用 CSS module 局部覆盖都会有些繁琐；不过 SmartUI 提供了丰富的 CSS 变量来方便的辅助修改主题，为此我们开发了 ConfigProvider 组件来支持和方便开发者使用。
 
 # 2. 基本使用
 简单的 Demo 示例可以参考 [官网 ConfigProvider](https://developer.tuya.com/material/smartui?comId=config-provider)； 
@@ -36,7 +36,7 @@ export default function Demo() {
 
 ## 2.2. 局部修改组件主题
 
-在某些场景下我们需要局部应用相反的组件主题时;比如在黑色主题下，希望展示白色的 Dialog 弹框，可以利用 ConfigProvider 组件包裹需要修改主题的组件，利用theme属性`v2.8.0 开始支持`一键修改组件主题
+在某些场景下我们需要局部应用相反的组件主题时;比如在黑色主题下，希望展示白色的 Dialog 弹框，可以利用 ConfigProvider 组件包裹需要修改主题的组件，利用 theme`v2.8.0 开始支持` 属性一键修改组件主题
 
 ```tsx
 import React from 'react';
@@ -181,7 +181,7 @@ export const GlobalThemeProvider: React.FC<{ children: React.ReactNode }> = ({ c
 };
 ```
 
-此文件内集中处理公共颜色变量到SmartUI组件变量的映射关系，用到什么组件就改什么组件 CSS 变量  
+此文件内集中处理公共颜色变量到 SmartUI 组件变量的映射关系，用到什么组件就改什么组件 CSS 变量  
 
 * smart.ui.config.ts
 ```tsx
@@ -282,7 +282,7 @@ export default globalConfig;
 
 但是跟随APP主题会有一些问题，APP 的变量是可以用户自定义配置的，部分 OEM APP 会配置成不管是深色还是浅色主题都是比较偏深色的样式。  
 如果此时有一个浅色的通用面板，并且设置了 darkmode 属性为 `light`，但是因为APP的浅色主题变量也是偏深色所以实际的 SmartUI 组件呈现的样式会是偏深色的。  
-这个时候就可以利用 ConfigProvider 的 theme `v2.8.0 开始支持` 属性强制设置为浅色主题，其是依据官方的 涂鸦APP 的浅色主题变量值，强制设置公共颜色变量。  
+这个时候就可以利用 ConfigProvider 的 theme`v2.8.0 开始支持` 属性强制设置为浅色主题，其是依据官方的 涂鸦APP 的浅色主题变量值，强制设置公共颜色变量。  
 
 * composeLayout.tsx
 ```tsx
