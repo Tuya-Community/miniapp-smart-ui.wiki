@@ -1,5 +1,5 @@
 # 1. 前沿
-在使用 SmartUI 组件开发时往往会涉及到很多对组件样式的修改，通过全局覆盖Class或者使用CSS module局部覆盖都会有些繁琐；不过 SmartUI 提供了丰富的 CSS 变量来辅助我们方便的修改主题，我们为此开发了 ConfigProvider 组件来支持和方便开发者使用。
+在使用 SmartUI 组件开发时往往会涉及到很多组件样式的修改，通过全局覆盖Class或者使用CSS module局部覆盖都会有些繁琐；不过 SmartUI 提供了丰富的 CSS 变量来方便的辅助修改主题，为此我们开发了 ConfigProvider 组件来支持和方便开发者使用。
 
 # 2. 基本使用
 简单的 Demo 示例可以参考 [官网 ConfigProvider](https://developer.tuya.com/material/smartui?comId=config-provider)； 
@@ -34,7 +34,7 @@ export default function Demo() {
 }
 ```
 
-## 2.2. 局部修改的组件的主题 `v2.8.0`
+## 2.2. 局部修改组件主题
 
 在某些场景下我们需要局部应用相反的组件主题时;比如在黑色主题下，希望展示白色的 Dialog 弹框，可以利用 ConfigProvider 组件包裹需要修改主题的组件，利用theme属性`v2.8.0 开始支持`一键修改组件主题
 
@@ -66,7 +66,7 @@ export default function Demo() {
 # 3. 项目全局使用
 
 ## 3.1. 全局修改样式组件
-在项目中ConfigProvider组件还可以根据主题去全局设置所有SmartUI的主题样式：  
+在项目中 ConfigProvider 组件还可以根据主题去全局设置所有 SmartUI 组件主题样式：  
 
 书写一个 GlobalThemeProvider 组件 包裹住所有的Page  
 
@@ -88,6 +88,7 @@ interface Props {
 interface State {
   devInfo: DevInfo;
 }
+
 const composeLayout = (SubComp: React.ComponentType<any>) => {
   return class PanelComponent extends Component<Props, State> {
     async onLaunch(object: any) {
@@ -118,7 +119,8 @@ const composeLayout = (SubComp: React.ComponentType<any>) => {
 export default composeLayout;
 ```
 
-在此文件内初始化好所有全局的主题值，并转化成SmartUI 组件的CSS 变量传入ConfigProvider  
+在此组件内初始化好所有全局的主题值，并转化成 SmartUI 组件的 CSS 变量传入 ConfigProvider  
+
 * globalThemeProvider.tsx
 ```tsx
 import React, { useEffect, useState } from 'react';
@@ -178,7 +180,9 @@ export const GlobalThemeProvider: React.FC<{ children: React.ReactNode }> = ({ c
   );
 };
 ```
-此文件内集中处理公共颜色变量到SmartUI组件变量的映射关系， 用到什么组件就改什么组件颜色
+
+此文件内集中处理公共颜色变量到SmartUI组件变量的映射关系，用到什么组件就改什么组件 CSS 变量  
+
 * smart.ui.config.ts
 ```tsx
 import { ThemeVars } from '@ray-js/smart-ui/es/@types/config-provider/theme-vars';
@@ -233,7 +237,7 @@ export interface themeConfig {
 ## 3.1. 全局设置组件主题
 
 ### 3.1.1 global.config.ts 配置 darkmode
-[darkmode](https://developer.tuya.com/cn/miniapp/develop/miniapp/framework/app/app-json) 属性可以让小程序应用APP的不同主题样式变量；比如我们希望整个项目应用APP的黑色主题，则可以设置 `darkmode: 'dark'`,此时SmartUI的主题样式也会变成深色
+[darkmode](https://developer.tuya.com/cn/miniapp/develop/miniapp/framework/app/app-json) 属性可以让小程序应用APP的不同主题样式变量；比如我们希望整个项目应用APP的黑色主题，则可以设置 `darkmode: 'dark'`，此时SmartUI的主题样式也会变成深色。
 
 * global.config.ts
 ```ts
@@ -276,7 +280,7 @@ export default globalConfig;
 
 ### ConfigProvider 强制设置主题
 
-但是跟随APP主题会有一些问题，APP的变量是可以用户自定义配置的，部分OEM APP会配置成不管是深色还是浅色主题都是比较偏深色的样式；如果此时有一个浅色的通用面板，并且设置了darkmode属性为`light`实际的SmartUI组件呈现的样式也会是偏深色的，这个时候就可以利用 ConfigProvider 的 theme `v2.8.0 开始支持` 强制设置为浅色主题，其是依据涂鸦APP的浅色主题变量值，强制设置公共颜色变量。  
+但是跟随APP主题会有一些问题，APP 的变量是可以用户自定义配置的，部分 OEM APP 会配置成不管是深色还是浅色主题都是比较偏深色的样式；如果此时有一个浅色的通用面板，并且设置了 darkmode 属性为 `light`，但是实际的 SmartUI 组件呈现的样式会是偏深色的，这个时候就可以利用 ConfigProvider 的 theme `v2.8.0 开始支持` 属性强制设置为浅色主题，其是依据官方的 涂鸦APP 的浅色主题变量值，强制设置公共颜色变量。  
 
 * composeLayout.tsx
 ```tsx
@@ -324,6 +328,323 @@ const composeLayout = (SubComp: React.ComponentType<any>) => {
 };
 
 export default composeLayout;
+```
+
+### theme 变量实际值
+* light
+```
+    --app-B1: rgba(246, 247, 251, 1);
+    --app-B1-N1: rgba(0, 0, 0, 0.9);
+    --app-B1-N2: rgba(0, 0, 0, 0.7);
+    --app-B1-N3: rgba(0, 0, 0, 0.5);
+    --app-B1-N4: rgba(0, 0, 0, 0.3);
+    --app-B1-N5: rgba(0, 0, 0, 0.7);
+    --app-B1-N6: rgba(0, 0, 0, 0.2);
+    --app-B1-N7: rgba(0, 0, 0, 0.1);
+    --app-B1-N8: rgba(0, 0, 0, 0.4);
+    --app-B1-N9: rgba(0, 0, 0, 0.03);
+    --app-B1_2: rgba(221.4, 222.3, 225.9, 1);
+    --app-B1_2-N1: rgba(0, 0, 0, 0.9);
+    --app-B1_2-N2: rgba(0, 0, 0, 0.7);
+    --app-B1_2-N3: rgba(0, 0, 0, 0.5);
+    --app-B1_2-N4: rgba(0, 0, 0, 0.3);
+    --app-B1_2-N5: rgba(0, 0, 0, 0.7);
+    --app-B1_2-N6: rgba(0, 0, 0, 0.2);
+    --app-B1_2-N7: rgba(0, 0, 0, 0.1);
+    --app-B1_2-N8: rgba(0, 0, 0, 0.4);
+    --app-B1_2-N9: rgba(0, 0, 0, 0.03);
+    --app-B2: rgba(255, 255, 255, 1);
+    --app-B2-N1: rgba(0, 0, 0, 0.9);
+    --app-B2-N2: rgba(0, 0, 0, 0.7);
+    --app-B2-N3: rgba(0, 0, 0, 0.5);
+    --app-B2-N4: rgba(0, 0, 0, 0.3);
+    --app-B2-N5: rgba(0, 0, 0, 0.7);
+    --app-B2-N6: rgba(0, 0, 0, 0.2);
+    --app-B2-N7: rgba(0, 0, 0, 0.1);
+    --app-B2-N8: rgba(0, 0, 0, 0.4);
+    --app-B2-N9: rgba(0, 0, 0, 0.03);
+    --app-B2_2: rgba(229.5, 229.5, 229.5, 1);
+    --app-B2_2-N1: rgba(0, 0, 0, 0.9);
+    --app-B2_2-N2: rgba(0, 0, 0, 0.7);
+    --app-B2_2-N3: rgba(0, 0, 0, 0.5);
+    --app-B2_2-N4: rgba(0, 0, 0, 0.3);
+    --app-B2_2-N5: rgba(0, 0, 0, 0.7);
+    --app-B2_2-N6: rgba(0, 0, 0, 0.2);
+    --app-B2_2-N7: rgba(0, 0, 0, 0.1);
+    --app-B2_2-N8: rgba(0, 0, 0, 0.4);
+    --app-B2_2-N9: rgba(0, 0, 0, 0.03);
+    --app-B3: rgba(255, 255, 255, 1);
+    --app-B3-N1: rgba(0, 0, 0, 0.9);
+    --app-B3-N2: rgba(0, 0, 0, 0.7);
+    --app-B3-N3: rgba(0, 0, 0, 0.5);
+    --app-B3-N4: rgba(0, 0, 0, 0.3);
+    --app-B3-N5: rgba(0, 0, 0, 0.7);
+    --app-B3-N6: rgba(0, 0, 0, 0.2);
+    --app-B3-N7: rgba(0, 0, 0, 0.1);
+    --app-B3-N8: rgba(0, 0, 0, 0.4);
+    --app-B3-N9: rgba(0, 0, 0, 0.03);
+    --app-B3_2: rgba(229.5, 229.5, 229.5, 1);
+    --app-B3_2-N1: rgba(0, 0, 0, 0.9);
+    --app-B3_2-N2: rgba(0, 0, 0, 0.7);
+    --app-B3_2-N3: rgba(0, 0, 0, 0.5);
+    --app-B3_2-N4: rgba(0, 0, 0, 0.3);
+    --app-B3_2-N5: rgba(0, 0, 0, 0.7);
+    --app-B3_2-N6: rgba(0, 0, 0, 0.2);
+    --app-B3_2-N7: rgba(0, 0, 0, 0.1);
+    --app-B3_2-N8: rgba(0, 0, 0, 0.4);
+    --app-B3_2-N9: rgba(0, 0, 0, 0.03);
+    --app-B4: rgba(255, 255, 255, 1);
+    --app-B4-N1: rgba(0, 0, 0, 0.9);
+    --app-B4-N2: rgba(0, 0, 0, 0.7);
+    --app-B4-N3: rgba(0, 0, 0, 0.5);
+    --app-B4-N4: rgba(0, 0, 0, 0.3);
+    --app-B4-N5: rgba(0, 0, 0, 0.7);
+    --app-B4-N6: rgba(0, 0, 0, 0.2);
+    --app-B4-N7: rgba(0, 0, 0, 0.1);
+    --app-B4-N8: rgba(0, 0, 0, 0.4);
+    --app-B4-N9: rgba(0, 0, 0, 0.03);
+    --app-B4_2: rgba(229.5, 229.5, 229.5, 1);
+    --app-B4_2-N1: rgba(0, 0, 0, 0.9);
+    --app-B4_2-N2: rgba(0, 0, 0, 0.7);
+    --app-B4_2-N3: rgba(0, 0, 0, 0.5);
+    --app-B4_2-N4: rgba(0, 0, 0, 0.3);
+    --app-B4_2-N5: rgba(0, 0, 0, 0.7);
+    --app-B4_2-N6: rgba(0, 0, 0, 0.2);
+    --app-B4_2-N7: rgba(0, 0, 0, 0.1);
+    --app-B4_2-N8: rgba(0, 0, 0, 0.4);
+    --app-B4_2-N9: rgba(0, 0, 0, 0.03);
+    --app-B5: rgba(255, 255, 255, 1);
+    --app-B5-N1: rgba(0, 0, 0, 0.9);
+    --app-B5-N2: rgba(0, 0, 0, 0.7);
+    --app-B5-N3: rgba(0, 0, 0, 0.5);
+    --app-B5-N4: rgba(0, 0, 0, 0.3);
+    --app-B5-N5: rgba(0, 0, 0, 0.7);
+    --app-B5-N6: rgba(0, 0, 0, 0.2);
+    --app-B5-N7: rgba(0, 0, 0, 0.1);
+    --app-B5-N8: rgba(0, 0, 0, 0.4);
+    --app-B5-N9: rgba(0, 0, 0, 0.03);
+    --app-B5_2: rgba(229.5, 229.5, 229.5, 1);
+    --app-B5_2-N1: rgba(0, 0, 0, 0.9);
+    --app-B5_2-N2: rgba(0, 0, 0, 0.7);
+    --app-B5_2-N3: rgba(0, 0, 0, 0.5);
+    --app-B5_2-N4: rgba(0, 0, 0, 0.3);
+    --app-B5_2-N5: rgba(0, 0, 0, 0.7);
+    --app-B5_2-N6: rgba(0, 0, 0, 0.2);
+    --app-B5_2-N7: rgba(0, 0, 0, 0.1);
+    --app-B5_2-N8: rgba(0, 0, 0, 0.4);
+    --app-B5_2-N9: rgba(0, 0, 0, 0.03);
+    --app-B6: rgba(255, 255, 255, 1);
+    --app-B6-N1: rgba(0, 0, 0, 0.9);
+    --app-B6-N2: rgba(0, 0, 0, 0.7);
+    --app-B6-N3: rgba(0, 0, 0, 0.5);
+    --app-B6-N4: rgba(0, 0, 0, 0.3);
+    --app-B6-N5: rgba(0, 0, 0, 0.7);
+    --app-B6-N6: rgba(0, 0, 0, 0.2);
+    --app-B6-N7: rgba(0, 0, 0, 0.1);
+    --app-B6-N8: rgba(0, 0, 0, 0.4);
+    --app-B6-N9: rgba(0, 0, 0, 0.03);
+    --app-B6_2: rgba(229.5, 229.5, 229.5, 1);
+    --app-B6_2-N1: rgba(0, 0, 0, 0.9);
+    --app-B6_2-N2: rgba(0, 0, 0, 0.7);
+    --app-B6_2-N3: rgba(0, 0, 0, 0.5);
+    --app-B6_2-N4: rgba(0, 0, 0, 0.3);
+    --app-B6_2-N5: rgba(0, 0, 0, 0.7);
+    --app-B6_2-N6: rgba(0, 0, 0, 0.2);
+    --app-B6_2-N7: rgba(0, 0, 0, 0.1);
+    --app-B6_2-N8: rgba(0, 0, 0, 0.4);
+    --app-B6_2-N9: rgba(0, 0, 0, 0.03);
+    --app-M1-N8: rgba(0, 0, 0, 0.4);
+    --app-M1-N9: rgba(255, 255, 255, 0.03);
+    --app-M1_1-N8: rgba(0, 0, 0, 0.4);
+    --app-M1_1-N9: rgba(255, 255, 255, 0.03);
+    --app-M1_2-N1: rgba(255, 255, 255, 0.9);
+    --app-M1_2-N8: rgba(0, 0, 0, 0.4);
+    --app-M1_2-N9: rgba(255, 255, 255, 0.03);
+    --app-M2-N8: rgba(0, 0, 0, 0.4);
+    --app-M2-N9: rgba(255, 255, 255, 0.03);
+    --app-M2_1-N8: rgba(0, 0, 0, 0.4);
+    --app-M2_1-N9: rgba(255, 255, 255, 0.03);
+    --app-M2_2-N1: rgba(255, 255, 255, 0.9);
+    --app-M2_2-N8: rgba(0, 0, 0, 0.4);
+    --app-M2_2-N9: rgba(255, 255, 255, 0.03);
+    --app-M3-N8: rgba(0, 0, 0, 0.4);
+    --app-M3-N9: rgba(255, 255, 255, 0.03);
+    --app-M3_1-N8: rgba(0, 0, 0, 0.4);
+    --app-M3_1-N9: rgba(255, 255, 255, 0.03);
+    --app-M3_2-N1: rgba(0, 0, 0, 0.9);
+    --app-M3_2-N8: rgba(0, 0, 0, 0.4);
+    --app-M3_2-N9: rgba(0, 0, 0, 0.03);
+    --app-M4-N8: rgba(0, 0, 0, 0.4);
+    --app-M4-N9: rgba(255, 255, 255, 0.03);
+    --app-M4_1-N8: rgba(0, 0, 0, 0.4);
+    --app-M4_1-N9: rgba(255, 255, 255, 0.03);
+    --app-M4_2-N1: rgba(255, 255, 255, 0.9);
+    --app-M4_2-N8: rgba(0, 0, 0, 0.4);
+    --app-M4_2-N9: rgba(255, 255, 255, 0.03);
+    --app-M5-N8: rgba(0, 0, 0, 0.4);
+    --app-M5-N9: rgba(255, 255, 255, 0.03);
+    --smart-ui-overlay: rgba(0, 0, 0, 0.4);
+    --smart-ui-bottom-sheet-dragger-node-background: rgba(0, 0, 0, 0.3);
+    --smart-ui-dialog-background: rgba(255, 255, 255, 1);
+    --smart-ui-border-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0));
+```
+
+* dark
+```
+    --app-B1: rgba(0, 0, 0, 1);
+    --app-B1-N1: rgba(255, 255, 255, 1);
+    --app-B1-N2: rgba(255, 255, 255, 0.7);
+    --app-B1-N3: rgba(255, 255, 255, 0.5);
+    --app-B1-N4: rgba(255, 255, 255, 0.3);
+    --app-B1-N5: rgba(255, 255, 255, 0.7);
+    --app-B1-N6: rgba(255, 255, 255, 0.2);
+    --app-B1-N7: rgba(255, 255, 255, 0.1);
+    --app-B1-N8: rgba(0, 0, 0, 0.7);
+    --app-B1-N9: rgba(255, 255, 255, 0.1);
+    --app-B1_2: rgba(25.5, 25.5, 25.5, 1);
+    --app-B1_2-N1: rgba(255, 255, 255, 1);
+    --app-B1_2-N2: rgba(255, 255, 255, 0.7);
+    --app-B1_2-N3: rgba(255, 255, 255, 0.5);
+    --app-B1_2-N4: rgba(255, 255, 255, 0.3);
+    --app-B1_2-N5: rgba(255, 255, 255, 0.7);
+    --app-B1_2-N6: rgba(255, 255, 255, 0.2);
+    --app-B1_2-N7: rgba(255, 255, 255, 0.1);
+    --app-B1_2-N8: rgba(0, 0, 0, 0.7);
+    --app-B1_2-N9: rgba(255, 255, 255, 0.1);
+    --app-B2: rgba(26, 26, 26, 1);
+    --app-B2-N1: rgba(255, 255, 255, 1);
+    --app-B2-N2: rgba(255, 255, 255, 0.7);
+    --app-B2-N3: rgba(255, 255, 255, 0.5);
+    --app-B2-N4: rgba(255, 255, 255, 0.3);
+    --app-B2-N5: rgba(255, 255, 255, 0.7);
+    --app-B2-N6: rgba(255, 255, 255, 0.2);
+    --app-B2-N7: rgba(255, 255, 255, 0.1);
+    --app-B2-N8: rgba(0, 0, 0, 0.7);
+    --app-B2-N9: rgba(255, 255, 255, 0.1);
+    --app-B2_2: rgba(48.9, 48.9, 48.9, 1);
+    --app-B2_2-N1: rgba(255, 255, 255, 1);
+    --app-B2_2-N2: rgba(255, 255, 255, 0.7);
+    --app-B2_2-N3: rgba(255, 255, 255, 0.5);
+    --app-B2_2-N4: rgba(255, 255, 255, 0.3);
+    --app-B2_2-N5: rgba(255, 255, 255, 0.7);
+    --app-B2_2-N6: rgba(255, 255, 255, 0.2);
+    --app-B2_2-N7: rgba(255, 255, 255, 0.1);
+    --app-B2_2-N8: rgba(0, 0, 0, 0.7);
+    --app-B2_2-N9: rgba(255, 255, 255, 0.1);
+    --app-B3: rgba(26, 26, 26, 1);
+    --app-B3-N1: rgba(255, 255, 255, 1);
+    --app-B3-N2: rgba(255, 255, 255, 0.7);
+    --app-B3-N3: rgba(255, 255, 255, 0.5);
+    --app-B3-N4: rgba(255, 255, 255, 0.3);
+    --app-B3-N5: rgba(255, 255, 255, 0.7);
+    --app-B3-N6: rgba(255, 255, 255, 0.2);
+    --app-B3-N7: rgba(255, 255, 255, 0.1);
+    --app-B3-N8: rgba(0, 0, 0, 0.7);
+    --app-B3-N9: rgba(255, 255, 255, 0.1);
+    --app-B3_2: rgba(48.9, 48.9, 48.9, 1);
+    --app-B3_2-N1: rgba(255, 255, 255, 1);
+    --app-B3_2-N2: rgba(255, 255, 255, 0.7);
+    --app-B3_2-N3: rgba(255, 255, 255, 0.5);
+    --app-B3_2-N4: rgba(255, 255, 255, 0.3);
+    --app-B3_2-N5: rgba(255, 255, 255, 0.7);
+    --app-B3_2-N6: rgba(255, 255, 255, 0.2);
+    --app-B3_2-N7: rgba(255, 255, 255, 0.1);
+    --app-B3_2-N8: rgba(0, 0, 0, 0.7);
+    --app-B3_2-N9: rgba(255, 255, 255, 0.1);
+    --app-B4: rgba(26, 26, 26, 1);
+    --app-B4-N1: rgba(255, 255, 255, 1);
+    --app-B4-N2: rgba(255, 255, 255, 0.7);
+    --app-B4-N3: rgba(255, 255, 255, 0.5);
+    --app-B4-N4: rgba(255, 255, 255, 0.3);
+    --app-B4-N5: rgba(255, 255, 255, 0.7);
+    --app-B4-N6: rgba(255, 255, 255, 0.2);
+    --app-B4-N7: rgba(255, 255, 255, 0.1);
+    --app-B4-N8: rgba(0, 0, 0, 0.7);
+    --app-B4-N9: rgba(255, 255, 255, 0.1);
+    --app-B4_2: rgba(48.9, 48.9, 48.9, 1);
+    --app-B4_2-N1: rgba(255, 255, 255, 1);
+    --app-B4_2-N2: rgba(255, 255, 255, 0.7);
+    --app-B4_2-N3: rgba(255, 255, 255, 0.5);
+    --app-B4_2-N4: rgba(255, 255, 255, 0.3);
+    --app-B4_2-N5: rgba(255, 255, 255, 0.7);
+    --app-B4_2-N6: rgba(255, 255, 255, 0.2);
+    --app-B4_2-N7: rgba(255, 255, 255, 0.1);
+    --app-B4_2-N8: rgba(0, 0, 0, 0.7);
+    --app-B4_2-N9: rgba(255, 255, 255, 0.1);
+    --app-B5: rgba(26, 26, 26, 1);
+    --app-B5-N1: rgba(255, 255, 255, 1);
+    --app-B5-N2: rgba(255, 255, 255, 0.7);
+    --app-B5-N3: rgba(255, 255, 255, 0.5);
+    --app-B5-N4: rgba(255, 255, 255, 0.3);
+    --app-B5-N5: rgba(255, 255, 255, 0.7);
+    --app-B5-N6: rgba(255, 255, 255, 0.2);
+    --app-B5-N7: rgba(255, 255, 255, 0.1);
+    --app-B5-N8: rgba(0, 0, 0, 0.7);
+    --app-B5-N9: rgba(255, 255, 255, 0.1);
+    --app-B5_2: rgba(48.9, 48.9, 48.9, 1);
+    --app-B5_2-N1: rgba(255, 255, 255, 1);
+    --app-B5_2-N2: rgba(255, 255, 255, 0.7);
+    --app-B5_2-N3: rgba(255, 255, 255, 0.5);
+    --app-B5_2-N4: rgba(255, 255, 255, 0.3);
+    --app-B5_2-N5: rgba(255, 255, 255, 0.7);
+    --app-B5_2-N6: rgba(255, 255, 255, 0.2);
+    --app-B5_2-N7: rgba(255, 255, 255, 0.1);
+    --app-B5_2-N8: rgba(0, 0, 0, 0.7);
+    --app-B5_2-N9: rgba(255, 255, 255, 0.1);
+    --app-B6: rgba(25.5, 25.5, 25.5, 1);
+    --app-B6-N1: rgba(255, 255, 255, 1);
+    --app-B6-N2: rgba(255, 255, 255, 0.7);
+    --app-B6-N3: rgba(255, 255, 255, 0.5);
+    --app-B6-N4: rgba(255, 255, 255, 0.3);
+    --app-B6-N5: rgba(255, 255, 255, 0.7);
+    --app-B6-N6: rgba(255, 255, 255, 0.2);
+    --app-B6-N7: rgba(255, 255, 255, 0.1);
+    --app-B6-N8: rgba(0, 0, 0, 0.7);
+    --app-B6-N9: rgba(255, 255, 255, 0.1);
+    --app-B6_2: rgba(48.45, 48.45, 48.45, 1);
+    --app-B6_2-N1: rgba(255, 255, 255, 1);
+    --app-B6_2-N2: rgba(255, 255, 255, 0.7);
+    --app-B6_2-N3: rgba(255, 255, 255, 0.5);
+    --app-B6_2-N4: rgba(255, 255, 255, 0.3);
+    --app-B6_2-N5: rgba(255, 255, 255, 0.7);
+    --app-B6_2-N6: rgba(255, 255, 255, 0.2);
+    --app-B6_2-N7: rgba(255, 255, 255, 0.1);
+    --app-B6_2-N8: rgba(0, 0, 0, 0.7);
+    --app-B6_2-N9: rgba(255, 255, 255, 0.1);
+    --app-M1-N8: rgba(0, 0, 0, 0.7);
+    --app-M1-N9: rgba(255, 255, 255, 0.1);
+    --app-M1_1-N8: rgba(0, 0, 0, 0.7);
+    --app-M1_1-N9: rgba(255, 255, 255, 0.1);
+    --app-M1_2-N1: rgba(255, 255, 255, 1);
+    --app-M1_2-N8: rgba(0, 0, 0, 0.7);
+    --app-M1_2-N9: rgba(255, 255, 255, 0.1);
+    --app-M2-N8: rgba(0, 0, 0, 0.7);
+    --app-M2-N9: rgba(255, 255, 255, 0.1);
+    --app-M2_1-N8: rgba(0, 0, 0, 0.7);
+    --app-M2_1-N9: rgba(255, 255, 255, 0.1);
+    --app-M2_2-N1: rgba(255, 255, 255, 1);
+    --app-M2_2-N8: rgba(0, 0, 0, 0.7);
+    --app-M2_2-N9: rgba(255, 255, 255, 0.1);
+    --app-M3-N8: rgba(0, 0, 0, 0.7);
+    --app-M3-N9: rgba(255, 255, 255, 0.1);
+    --app-M3_1-N8: rgba(0, 0, 0, 0.7);
+    --app-M3_1-N9: rgba(255, 255, 255, 0.1);
+    --app-M3_2-N1: rgba(0, 0, 0, 1);
+    --app-M3_2-N8: rgba(0, 0, 0, 0.7);
+    --app-M3_2-N9: rgba(0, 0, 0, 0.1);
+    --app-M4-N8: rgba(0, 0, 0, 0.7);
+    --app-M4-N9: rgba(255, 255, 255, 0.1);
+    --app-M4_1-N8: rgba(0, 0, 0, 0.7);
+    --app-M4_1-N9: rgba(255, 255, 255, 0.1);
+    --app-M4_2-N1: rgba(255, 255, 255, 1);
+    --app-M4_2-N8: rgba(0, 0, 0, 0.7);
+    --app-M4_2-N9: rgba(255, 255, 255, 0.1);
+    --app-M5-N8: rgba(0, 0, 0, 0.7);
+    --app-M5-N9: rgba(255, 255, 255, 0.1);
+    --smart-ui-overlay: rgba(0, 0, 0, 0.7);
+    --smart-ui-bottom-sheet-dragger-node-background: rgba(255, 255, 255, 0.3);
+    --smart-ui-dialog-background: #333;
+    --smart-ui-border-image: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
 ```
 
 
