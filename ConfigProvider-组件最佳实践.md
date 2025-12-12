@@ -280,7 +280,9 @@ export default globalConfig;
 
 ### 3.1.2. ConfigProvider 强制设置主题
 
-但是跟随APP主题会有一些问题，APP 的变量是可以用户自定义配置的，部分 OEM APP 会配置成不管是深色还是浅色主题都是比较偏深色的样式；如果此时有一个浅色的通用面板，并且设置了 darkmode 属性为 `light`，但是实际的 SmartUI 组件呈现的样式会是偏深色的，这个时候就可以利用 ConfigProvider 的 theme `v2.8.0 开始支持` 属性强制设置为浅色主题，其是依据官方的 涂鸦APP 的浅色主题变量值，强制设置公共颜色变量。  
+但是跟随APP主题会有一些问题，APP 的变量是可以用户自定义配置的，部分 OEM APP 会配置成不管是深色还是浅色主题都是比较偏深色的样式。  
+如果此时有一个浅色的通用面板，并且设置了 darkmode 属性为 `light`，但是因为APP的浅色主题变量也是偏深色所以实际的 SmartUI 组件呈现的样式会是偏深色的。  
+这个时候就可以利用 ConfigProvider 的 theme `v2.8.0 开始支持` 属性强制设置为浅色主题，其是依据官方的 涂鸦APP 的浅色主题变量值，强制设置公共颜色变量。  
 
 * composeLayout.tsx
 ```tsx
