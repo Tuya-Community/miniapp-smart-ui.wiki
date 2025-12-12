@@ -67,7 +67,7 @@ export default function Demo() {
 
 # 4. 项目全局使用
 
-## 3.1. 全局修改样式组件
+## 4.1. 全局修改样式组件
 在项目中 ConfigProvider 组件还可以根据主题去全局设置所有 SmartUI 组件主题样式：  
 
 书写一个 GlobalThemeProvider 组件 包裹住所有的Page  
