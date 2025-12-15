@@ -15,13 +15,14 @@ APP 会注入全局的 CSS 变量到小程序, 通过 `ty.getThemeInfo()` 或者
   }
 }
 ```
-想书写深色和浅色的不同适配可以用如下方式：
+如果不想跟随 APP 主题变量，希望自定义书写不同主题应用的样式可以用如下方式：
 ```app.less
+// 浅色模式应用
 :root {
   .valueText {
      color: black;
   }
-  // 深色模式时应用
+  // 深色模式应用
   &[theme='dark'] {
     .valueText {
       color: white;
