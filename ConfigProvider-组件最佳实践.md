@@ -1,5 +1,5 @@
 # 1. 前言
-在使用 SmartUI 组件库开发时往往会涉及到组件样式的修改，通过全局覆盖 Class 或者局部 CSS module 覆盖都会有些繁琐；不过 SmartUI 提供了丰富的 CSS 变量来辅助修改主题，为此我们开发了 ConfigProvider 组件提供更方便修改方式。
+在使用 SmartUI 组件库开发时往往会涉及到组件样式的修改，通过全局覆盖 Class 或者局部 CSS module 覆盖都会有些繁琐；不过 SmartUI 提供了丰富的 CSS 变量来辅助修改主题，为此我们开发了 ConfigProvider 组件提供更方便的修改方式。
 
 # 2. SmartUI 主题默认行为
 
@@ -7,7 +7,7 @@ APP 会注入全局的 CSS 变量到小程序, 通过 `ty.getThemeInfo()` 或者
 如下图返回值就是当前 APP 注入的全局 CSS 变量；当 APP 从浅色切换到深色时，再次进入小程序，`ty.getThemeInfo` 返回值也会变化为相应的深色值。    
 <img width="788" height="215" alt="image" src="https://github.com/user-attachments/assets/c1ee36ff-57d8-4ab4-a161-053fde9a4ebd" />
 
-在开发时可以在任意 CSS 文件内直接使用这些变量：
+开发时可以在任意 CSS 文件内直接使用这些变量：
 ```index.module.less
 .myBox {
   .valueText {
@@ -37,7 +37,7 @@ APP 会注入全局的 CSS 变量到小程序, 通过 `ty.getThemeInfo()` 或者
 }
 ```
 
-当然高度等距离样式是直接定义的，不跟随 APP 变量
+当然高度等距离样式是直接定义具体的默认值如下是 48px，不跟随 APP 变量
 ```less
 .smart-button{
   height: var(--button-default-height, 48px);
@@ -80,7 +80,7 @@ export default function Demo() {
 
 ## 3.2. 局部修改组件主题
 
-在某些场景下我们需要局部应用相反的组件主题时;比如在黑色主题下，希望展示白色的 Dialog 弹框，可以利用 ConfigProvider 组件包裹需要修改主题的组件，利用 theme`v2.8.0 开始支持` 属性一键修改组件主题
+在某些场景下我们需要局部应用相反的组件主题;比如在黑色主题下，希望展示白色的 Dialog 弹框，可以利用 ConfigProvider 组件包裹需要修改主题的组件，利用 theme`v2.8.0 开始支持` 属性一键修改组件主题，其会在组件外层定义一套基于 涂鸦APP 对应主题的 CSS 变量值。
 
 ```tsx
 import React from 'react';
@@ -106,6 +106,8 @@ export default function Demo() {
   );
 }
 ```
+
+<img width="914" height="246" alt="image" src="https://github.com/user-attachments/assets/2bedfcfe-59e7-4126-ae7b-d068384c880a" />
 
 # 4. 项目全局使用
 
@@ -324,8 +326,8 @@ export default globalConfig;
 
 ### 4.2.2. ConfigProvider 强制设置主题
 
-但是跟随APP主题会有一些问题，APP 的变量是可以用户自定义配置的，部分 OEM APP 会配置成不管是深色还是浅色主题都是比较偏深色的样式。  
-如果此时有一个浅色的通用面板，并且设置了 darkmode 属性为 `light`，但是因为APP的浅色主题变量也是偏深色所以实际的 SmartUI 组件呈现的样式会是偏深色的。  
+APP 的变量是可以用户自定义配置的，部分 OEM APP 会配置成不管是深色还是浅色主题都是比较偏深色的样式。  
+如果此时有一个浅色的通用面板，并且设置了 darkmode 属性为 `light`，但是因为 APP 的浅色主题变量也是偏深色所以实际的 SmartUI 组件呈现的样式会是偏深色的。  
 这个时候就可以利用 ConfigProvider 的 theme`v2.8.0 开始支持` 属性强制设置为浅色主题，其是依据官方的 涂鸦APP 的浅色主题变量值，强制设置公共颜色变量。  
 
 * composeLayout.tsx
