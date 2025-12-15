@@ -31,7 +31,7 @@ APP 会注入全局的 CSS 变量到小程序, 通过 `ty.getThemeInfo()` 或者
 }
 ```
 而 SmartUI 的主题正是应用了这些全局 APP CSS 变量，所有组件文档透出的 CSS 变量都是未定义的，利用默认值取到 APP 全局变量。  
-如下 Button 组件的默认文案颜色，由于 `--button-default-color` 变量未定义，所以文案颜色就是当前 APP 变量 `--app-B1-N1` 的值，这样组件就可以跟随 APP 主题切换了；想覆盖此颜色只需要在任意使用组件的外层定义 `--button-default-color` 变量的值即可
+如下 Button 组件的默认字体颜色，由于 `--button-default-color` 变量未定义，所以字体颜色就是当前 APP 变量 `--app-B1-N1` 的值，这样组件就可以跟随 APP 主题切换了；想覆盖此颜色只需要在任意使用组件的外层定义 `--button-default-color` 变量的值即可
 ```less
 .smart-button--default {
   color: var(--button-default-color, var(--app-B1-N1, rgba(0, 0, 0, 1)));
