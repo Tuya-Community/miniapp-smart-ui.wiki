@@ -379,7 +379,7 @@ const composeLayout = (SubComp: React.ComponentType<any>) => {
 export default composeLayout;
 ```
 
-# 5. ConfigProvider theme 变量实际值
+# 5. ConfigProvider theme 变量值
 * light
 ```
     --app-B1: rgba(246, 247, 251, 1); // 背景色B1
