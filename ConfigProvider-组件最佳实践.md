@@ -3,7 +3,7 @@
 
 # 2. SmartUI 主题默认行为
 
-APP 会默认注入全局的 CSS 变量到小程序, 通过 `usePanelConfig` API 可以获取到当前小程序所主题的主题变量
+APP 会注入全局的 CSS 变量到小程序, 通过 `usePanelConfig` API 可以获取到当前小程序所有主题变量
 ```tsx
 import React from 'react';
 import { View } from '@ray-js/ray';
@@ -16,8 +16,45 @@ export default function Demo() {
 }
 ```
 
-如下图 usePanelConfig 的返回值 themeInfo 对象内的就是当前 APP 注入的全局 CSS 变量  
-<img width="749" height="203" alt="image" src="https://github.com/user-attachments/assets/fb0087c5-6257-48ac-987f-d9e8b2a923d4" />
+如下图 usePanelConfig 的返回值 themeInfo 对象内的就是当前 APP 注入的全局 CSS 变量；当 APP 从浅色切换到深色时，再次进入小程序，themeInfo 对象内的 CSS 变量也会变化为相应的深色值。    
+<img width="749" height="203" alt="image" src="https://github.com/user-attachments/assets/fb0087c5-6257-48ac-987f-d9e8b2a923d4" />  
+
+在开发时可以在任意 CSS 文件内直接使用这些变量：
+```index.module.less
+.myBox {
+  .valueText {
+     color: var(--app-B1-N1, rgba(0, 0, 0, 1));
+  }
+}
+```
+想书写深色和浅色的不同适配可以用如下方式：
+```app.less
+:root {
+  .valueText {
+     color: black;
+  }
+  // 深色模式时应用
+  &[theme='dark'] {
+    .valueText {
+      color: white;
+    }
+  }
+}
+```
+而 SmartUI 的主题正是应用了这些全局 APP CSS 变量，所有组件文档透出的 CSS 变量都是未定义的，利用默认值取到 APP 全局变量。  
+如下 Button 组件的默认文案颜色，由于 `--button-default-color` 变量未定义，所以文案颜色就是当前 APP 变量 `--app-B1-N1` 的值，这样组件就可以跟随 APP 主题切换了；想覆盖此颜色只需要在任意使用组件的地方外层定义 `--button-default-color` 变量的值即可
+```less
+.smart-button--default {
+  color: var(--button-default-color, var(--app-B1-N1, rgba(0, 0, 0, 1)));
+}
+```
+
+当然高度等距离样式是直接定义的，不跟随 APP 变量
+```less
+.smart-button{
+  height: var(--button-default-height, 48px);
+}
+```
 
 
 # 3. 基本使用
