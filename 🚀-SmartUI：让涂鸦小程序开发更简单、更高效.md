@@ -63,7 +63,15 @@ export default function Demo() {
 
 ## 📖 完整示例
 
-### 真实3D滚动效果，且支持无限滚动的Picker，DateTimePicker
+### 内置主题
+内置 深/浅色主题跟随 APP 主题自动切换，也可以根据需求设置
+
+<img src="https://github.com/user-attachments/assets/aa64f245-efa6-4e2b-b85e-9be28feb266c" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/26aa4298-7f70-48b9-9d5b-81109b47c074" width="250" style="display: inline-block;" />
+
+
+### 选择器
+
+真实3D滚动效果，且支持无限滚动的Picker，DateTimePicker
 
 ![Kapture 2025-12-19 at 19 37 40](https://github.com/user-attachments/assets/d00ea6ce-4f8b-48d7-97ae-d377f356ec9f)  
 
