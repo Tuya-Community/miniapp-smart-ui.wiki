@@ -75,10 +75,16 @@ export default function Demo() {
 
 ![Kapture 2025-12-19 at 19 37 40](https://github.com/user-attachments/assets/d00ea6ce-4f8b-48d7-97ae-d377f356ec9f)  
 
-
 ![Kapture 2025-12-19 at 19 31 38](https://github.com/user-attachments/assets/860dbc3f-f6ce-41c1-899f-bcf8fdc5e5c0)
 
 
+
+
+### 多种弹框
+
+![Kapture 2025-12-19 at 19 58 01](https://github.com/user-attachments/assets/80a018ff-7485-4bdd-8fa5-ad0a3c764957)
+![Kapture 2025-12-19 at 19 59 09](https://github.com/user-attachments/assets/f087f0da-f8a2-4eb5-882e-b055952fe38d)
+![Kapture 2025-12-19 at 20 02 12](https://github.com/user-attachments/assets/be25d5da-a196-4afd-afd8-95c2e569fae1)
 
 ### 按钮组件
 
