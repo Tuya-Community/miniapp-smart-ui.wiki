@@ -68,6 +68,15 @@ export default function Demo() {
 
 <img src="https://github.com/user-attachments/assets/aa64f245-efa6-4e2b-b85e-9be28feb266c" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/26aa4298-7f70-48b9-9d5b-81109b47c074" width="250" style="display: inline-block;" />
 
+### 导航组件
+
+![Kapture 2025-12-22 at 16 23 53](https://github.com/user-attachments/assets/89ee3b28-f3db-4b0a-84af-648294f3bacb)
+
+![Kapture 2025-12-22 at 16 15 36](https://github.com/user-attachments/assets/a0ca0923-1f6b-4a50-bdd1-f0703441b4de)
+
+![Kapture 2025-12-22 at 16 13 28](https://github.com/user-attachments/assets/d3fc8f0e-9f39-47a6-9240-64d08155ab64)
+
+
 ### 3D 滚动选择器
 
 真实3D滚动效果，类似 IOS 原生，且支持无限滚动的Picker，DateTimePicker
