@@ -188,10 +188,10 @@ yarn test:cover
 
 ## 🌟 开始使用
 
-还在等什么？立即开始使用 `@tuya-miniapp/smart-ui`，让小程序开发变得更简单！
+还在等什么？立即开始使用 `@ray-js/smart-ui`，让小程序开发变得更简单！
 
 ```bash
-yarn add @tuya-miniapp/smart-ui
+yarn add @ray-js/smart-ui
 ```
 
 ---
