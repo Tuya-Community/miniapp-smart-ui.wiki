@@ -68,7 +68,6 @@ export default function Demo() {
 
 <img src="https://github.com/user-attachments/assets/aa64f245-efa6-4e2b-b85e-9be28feb266c" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/26aa4298-7f70-48b9-9d5b-81109b47c074" width="250" style="display: inline-block;" />
 
-
 ### 选择器
 
 真实3D滚动效果，且支持无限滚动的Picker，DateTimePicker
@@ -82,7 +81,12 @@ export default function Demo() {
 
 ### 多种弹框
 
-![Kapture 2025-12-19 at 19 58 01](https://github.com/user-attachments/assets/80a018ff-7485-4bdd-8fa5-ad0a3c764957) ![Kapture 2025-12-19 at 19 59 09](https://github.com/user-attachments/assets/f087f0da-f8a2-4eb5-882e-b055952fe38d) ![Kapture 2025-12-19 at 20 02 12](https://github.com/user-attachments/assets/be25d5da-a196-4afd-afd8-95c2e569fae1)
+内部包含基础弹框Popup、选择器弹框ActionSheet、底部可拖拽弹框BottomSheet、交互弹框Dialog、提示弹框Toast，涵盖所有交互形式，方便开发。
+
+![Kapture 2025-12-19 at 19 58 01](https://github.com/user-attachments/assets/80a018ff-7485-4bdd-8fa5-ad0a3c764957) ![Kapture 2025-12-19 at 19 59 09](https://github.com/user-attachments/assets/f087f0da-f8a2-4eb5-882e-b055952fe38d) ![Kapture 2025-12-19 at 20 02 12](https://github.com/user-attachments/assets/be25d5da-a196-4afd-afd8-95c2e569fae1) ![Kapture 2025-12-22 at 14 55 49](https://github.com/user-attachments/assets/83774a26-ab95-44cb-9afa-4e481c382723) 
+![Kapture 2025-12-22 at 14 58 37](https://github.com/user-attachments/assets/54861153-1f31-46cd-af0f-e78649c78430)
+
+
 
 
 ## 🎯 适用场景
