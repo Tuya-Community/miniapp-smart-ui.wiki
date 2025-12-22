@@ -68,7 +68,7 @@ export default function Demo() {
 
 <img src="https://github.com/user-attachments/assets/aa64f245-efa6-4e2b-b85e-9be28feb266c" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/26aa4298-7f70-48b9-9d5b-81109b47c074" width="250" style="display: inline-block;" />
 
-### 选择器
+### 3D 选择器
 
 真实3D滚动效果，且支持无限滚动的Picker，DateTimePicker
 
