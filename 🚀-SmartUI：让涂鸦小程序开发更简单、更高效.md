@@ -70,11 +70,7 @@ export default function Demo() {
 
 ### 导航组件
 
-![Kapture 2025-12-22 at 16 23 53](https://github.com/user-attachments/assets/89ee3b28-f3db-4b0a-84af-648294f3bacb)
-
-![Kapture 2025-12-22 at 16 15 36](https://github.com/user-attachments/assets/a223e51b-6f98-42ae-8905-37d63a5eec04)
-
-![Kapture 2025-12-22 at 16 13 28](https://github.com/user-attachments/assets/d3fc8f0e-9f39-47a6-9240-64d08155ab64)
+![Kapture 2025-12-22 at 16 23 53](https://github.com/user-attachments/assets/89ee3b28-f3db-4b0a-84af-648294f3bacb) ![Kapture 2025-12-22 at 16 15 36](https://github.com/user-attachments/assets/a223e51b-6f98-42ae-8905-37d63a5eec04) ![Kapture 2025-12-22 at 16 13 28](https://github.com/user-attachments/assets/d3fc8f0e-9f39-47a6-9240-64d08155ab64)
 
 
 ### 3D 滚动选择器
