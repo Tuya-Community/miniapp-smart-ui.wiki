@@ -82,65 +82,8 @@ export default function Demo() {
 
 ### 多种弹框
 
-![Kapture 2025-12-19 at 19 58 01](https://github.com/user-attachments/assets/80a018ff-7485-4bdd-8fa5-ad0a3c764957)
-![Kapture 2025-12-19 at 19 59 09](https://github.com/user-attachments/assets/f087f0da-f8a2-4eb5-882e-b055952fe38d)
-![Kapture 2025-12-19 at 20 02 12](https://github.com/user-attachments/assets/be25d5da-a196-4afd-afd8-95c2e569fae1)
+![Kapture 2025-12-19 at 19 58 01](https://github.com/user-attachments/assets/80a018ff-7485-4bdd-8fa5-ad0a3c764957) ![Kapture 2025-12-19 at 19 59 09](https://github.com/user-attachments/assets/f087f0da-f8a2-4eb5-882e-b055952fe38d) ![Kapture 2025-12-19 at 20 02 12](https://github.com/user-attachments/assets/be25d5da-a196-4afd-afd8-95c2e569fae1)
 
-### 按钮组件
-
-```html
-<!-- 基础用法 -->
-<smart-button type="primary">主要按钮</smart-button>
-<smart-button type="info">信息按钮</smart-button>
-<smart-button type="warning">警告按钮</smart-button>
-<smart-button type="danger">危险按钮</smart-button>
-
-<!-- 不同尺寸 -->
-<smart-button size="large">大号按钮</smart-button>
-<smart-button size="normal">普通按钮</smart-button>
-<smart-button size="small">小号按钮</smart-button>
-<smart-button size="mini">迷你按钮</smart-button>
-
-<!-- 不同形状 -->
-<smart-button round>圆角按钮</smart-button>
-<smart-button square>方形按钮</smart-button>
-```
-
-### 表单组件
-
-```html
-<!-- 输入框 -->
-<smart-field
-  value="{{ value }}"
-  label="用户名"
-  placeholder="请输入用户名"
-  bind:change="onChange"
-/>
-
-<!-- 开关 -->
-<smart-switch checked="{{ checked }}" bind:change="onSwitchChange" />
-
-<!-- 步进器 -->
-<smart-stepper value="{{ value }}" bind:change="onStepperChange" />
-```
-
-### 反馈组件
-
-```html
-<!-- Toast 提示 -->
-<smart-toast show="{{ showToast }}" message="操作成功" />
-
-<!-- Dialog 对话框 -->
-<smart-dialog
-  show="{{ showDialog }}"
-  title="提示"
-  message="确定要删除吗？"
-  bind:confirm="onConfirm"
-/>
-
-<!-- Loading 加载 -->
-<smart-loading type="spinner" />
-```
 
 ## 🎯 适用场景
 
