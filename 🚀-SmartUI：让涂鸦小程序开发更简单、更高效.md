@@ -89,9 +89,13 @@ export default function Demo() {
 ## 🎯 适用场景
 
 ### 智能家居控制
-- 设备开关控制（Switch、Button）
-- 设备参数调节（Slider、Stepper）
-- 场景模式选择（Picker、Cascader）
+- 电工（插座、排插、开关）
+- 照明（光源、灯带、氛围灯、吸顶灯、灯串、感应灯...）
+- 大家电
+- 门锁
+- 节能
+- 户外
+- ...
 
 ### 设备管理
 - 设备列表展示（Cell、CellGroup）
@@ -137,8 +141,8 @@ export default function Demo() {
 
 ## 📚 学习资源
 
-- 📖 [组件库官网](https://developer.tuya.com/material/smartui?comId=help-getting-started&appType=miniapp&lang=zh)
-- 📦 [GitHub 仓库](https://github.com/Tuya-Community/miniapp-smart-ui)
+- 📖 [组件库官网](https://developer.tuya.com/material/smartui?comId=help-getting-started&lang=zh)
+- 📦 [GitHub 仓库](https://github.com/Tuya-Community/ray-smart-ui)
 - 💬 [社区论坛](https://www.tuyaos.com/viewforum.php?f=10)
 - 🎨 [物料市场](https://developer.tuya.com/material/library_oHEKLjj0/?lang=zh)
 - 📝 [更新日志](https://developer.tuya.com/material/smartui?comId=help-changelog&appType=miniapp)
@@ -147,7 +151,7 @@ export default function Demo() {
 
 扫描下方二维码，在涂鸦小程序中体验完整的组件库示例：
 
-<img src="https://images.tuyacn.com/rms-static/8bcfe810-a187-11ef-9773-6b86083026a3-1731478901009.png?tyName=v2.0.0miniapp-SmartUI.png" width="200" height="200" alt="智能小程序二维码">
+<img src="https://images.tuyacn.com/content-platform/hestia/1716260412b7f2ae02271.png" width="200" height="200" alt="智能小程序二维码">
 
 ## 🛠️ 本地开发
 
@@ -155,7 +159,8 @@ export default function Demo() {
 
 ```bash
 # 克隆仓库
-git clone https://github.com/Tuya-Community/miniapp-smart-ui.git
+git clone https://github.com/Tuya-Community/ray-smart-ui
+
 
 # 安装依赖
 yarn install
@@ -180,7 +185,7 @@ yarn test:cover
 - 📝 改进文档
 - 🔧 提交代码
 
-请查看 [贡献指南](./CONTRIBUTING.md) 了解详情。
+请查看 [贡献指南](https://github.com/Tuya-Community/ray-smart-ui/blob/main/CONTRIBUTING.md) 了解详情。
 
 ## 📄 开源协议
 
@@ -198,5 +203,5 @@ yarn add @ray-js/smart-ui
 
 **让开发更简单，让体验更美好** ✨
 
-如有任何问题或建议，欢迎在 [GitHub Issues](https://github.com/Tuya-Community/miniapp-smart-ui/issues) 中提出。
+如有任何问题或建议，欢迎在 [小程序开发论坛](https://www.tuyaos.com/viewforum.php?f=10&sid=31103cb7c85eb94d0dc9017a3c0eeaf1) 中提出。
 
