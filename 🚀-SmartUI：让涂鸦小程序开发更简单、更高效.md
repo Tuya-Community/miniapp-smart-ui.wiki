@@ -70,26 +70,22 @@ export default function Demo() {
 
 ### 导航组件
 
-![Kapture 2025-12-22 at 16 23 53](https://github.com/user-attachments/assets/89ee3b28-f3db-4b0a-84af-648294f3bacb) ![Kapture 2025-12-22 at 16 15 36](https://github.com/user-attachments/assets/a223e51b-6f98-42ae-8905-37d63a5eec04) ![Kapture 2025-12-22 at 16 13 28](https://github.com/user-attachments/assets/d3fc8f0e-9f39-47a6-9240-64d08155ab64)
-
+<img src="https://github.com/user-attachments/assets/89ee3b28-f3db-4b0a-84af-648294f3bacb" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/a223e51b-6f98-42ae-8905-37d63a5eec04" width="250" style="display: inline-block;" /> <img src="https://github.com/user-attachments/assets/d3fc8f0e-9f39-47a6-9240-64d08155ab64" width="250" style="display: inline-block; margin-right: 2%;" />
 
 ### 3D 滚动选择器
 
 真实3D滚动效果，类似 IOS 原生，且支持无限滚动的Picker，DateTimePicker
 
-![Kapture 2025-12-19 at 19 37 40](https://github.com/user-attachments/assets/d00ea6ce-4f8b-48d7-97ae-d377f356ec9f)  
-
-![Kapture 2025-12-19 at 19 31 38](https://github.com/user-attachments/assets/860dbc3f-f6ce-41c1-899f-bcf8fdc5e5c0)
-
-
+<img src="https://github.com/user-attachments/assets/d00ea6ce-4f8b-48d7-97ae-d377f356ec9f" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/860dbc3f-f6ce-41c1-899f-bcf8fdc5e5c0" width="250" style="display: inline-block;" />
 
 
 ### 多种弹框
 
 内部包含基础弹框Popup（可任意方向出现）、选择器弹框ActionSheet、底部可拖拽弹框BottomSheet、交互弹框Dialog、轻提示弹框Toast，涵盖所有交互形式，方便开发。
 
-![Kapture 2025-12-19 at 19 58 01](https://github.com/user-attachments/assets/80a018ff-7485-4bdd-8fa5-ad0a3c764957) ![Kapture 2025-12-22 at 15 13 21](https://github.com/user-attachments/assets/5ca739c7-e439-4ffd-af5f-10ab3e1b72a0) ![Kapture 2025-12-19 at 19 59 09](https://github.com/user-attachments/assets/f087f0da-f8a2-4eb5-882e-b055952fe38d) ![Kapture 2025-12-19 at 20 02 12](https://github.com/user-attachments/assets/be25d5da-a196-4afd-afd8-95c2e569fae1) ![Kapture 2025-12-22 at 14 55 49](https://github.com/user-attachments/assets/83774a26-ab95-44cb-9afa-4e481c382723) ![Kapture 2025-12-22 at 14 58 37](https://github.com/user-attachments/assets/54861153-1f31-46cd-af0f-e78649c78430)
+<img src="https://github.com/user-attachments/assets/80a018ff-7485-4bdd-8fa5-ad0a3c764957" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/5ca739c7-e439-4ffd-af5f-10ab3e1b72a0" width="250" style="display: inline-block;" /> <img src="https://github.com/user-attachments/assets/f087f0da-f8a2-4eb5-882e-b055952fe38d" width="250" style="display: inline-block; margin-right: 2%;" /> 
 
+<img src="https://github.com/user-attachments/assets/be25d5da-a196-4afd-afd8-95c2e569fae1" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/83774a26-ab95-44cb-9afa-4e481c382723" width="250" style="display: inline-block;" /> <img src="https://github.com/user-attachments/assets/54861153-1f31-46cd-af0f-e78649c78430" width="250" style="display: inline-block; margin-right: 2%;" /> 
 
 ## 🎯 适用场景
 
