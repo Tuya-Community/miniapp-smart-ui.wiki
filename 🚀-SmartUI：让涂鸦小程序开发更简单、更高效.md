@@ -204,6 +204,10 @@ yarn test:cover
 
 本项目基于 [MIT](https://zh.wikipedia.org/wiki/MIT%E8%A8%B1%E5%8F%AF%E8%AD%89) 协议开源，请自由地享受和参与开源。
 
+## ✅ 开发计划
+
+[PLANS](https://github.com/Tuya-Community/miniapp-smart-ui/blob/release/2.x/PLANS.md)
+
 ## 🌟 开始使用
 
 还在等什么？立即开始使用 `@ray-js/smart-ui`，让小程序开发变得更简单！
