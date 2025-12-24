@@ -206,7 +206,7 @@ yarn test:cover
 
 ## ✅ 开发计划
 
-[PLANS](https://github.com/Tuya-Community/miniapp-smart-ui/blob/release/2.x/PLANS.md) 内部会标注下个版本迭代的开发计划已经相应的测试包版本
+[PLANS](https://github.com/Tuya-Community/miniapp-smart-ui/blob/release/2.x/PLANS.md) 内部会标注下个版本迭代的开发计划以及相应的测试包版本
 
 ## 🌟 开始使用
 
