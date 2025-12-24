@@ -99,7 +99,17 @@ export default function Demo() {
 - 门锁
 - 节能
 - 户外
-- ...
+- ...  
+
+
+> 宠物猫砂、蓝牙食物秤、充电桩...；超100+个涂鸦公版接入SmartUI
+
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/cf056a4e-6010-4a81-912a-4e2a40e98cbc" />
+
+<img width="250" alt="截屏2025-12-24 14 03 31" src="https://github.com/user-attachments/assets/ef9fcd4a-09df-4eb0-872d-e235b228a9f5" />
+
+<img width="250" alt="企业微信截图_ab13183c-6573-4811-8435-0cc60122281b" src="https://github.com/user-attachments/assets/301230eb-2572-4463-841d-33db6d957e54" />
+
 
 ### 设备管理
 - 设备列表展示（Cell、CellGroup）
