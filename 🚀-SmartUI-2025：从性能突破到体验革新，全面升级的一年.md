@@ -359,6 +359,6 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 
 ---
 
-**文档更新时间**：2025-12-23  
+**文档更新时间**：2025-12-24  
 **当前版本**：v2.9.0
 
