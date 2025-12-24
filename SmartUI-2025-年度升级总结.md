@@ -208,7 +208,7 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 - `amText`、`pmText`：自定义 AM/PM 文案
 - `columnsOrder`：自定义时间列顺序
 - `formatterMap`：自定义时间文案
-- `changeAnimation`：关闭改动动画
+- `changeAnimation`：关闭受控动画
 
 **修复问题**：
 - 修复 12 小时模式受控使用问题
