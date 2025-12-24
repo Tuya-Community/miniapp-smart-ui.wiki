@@ -12,39 +12,7 @@
 
 ## 🎯 核心升级亮点
 
-### 1. Picker 组件 3D 重构（v2.7.0）
-
-**重大更新**：Picker 组件完全重构，带来革命性体验提升
-
-- ✨ **3D 视觉效果**：实现类似 iOS 原生的真实 3D 滚动效果
-- ✨ **循环滚动能力**：新增 `loop` 属性，支持无限滚动
-- ✨ **性能优化**：重构实现原理，大幅提升滚动性能
-- ✨ **新增属性**：
-  - `loop`：开启循环滚动
-  - `full-height`：全高度显示
-  - `changeAnimation`：控制动画开关（v2.2.0）
-
-**影响范围**：DateTimePicker 同步支持循环滚动能力
-
----
-
-### 2. 主题系统升级（v2.8.0）
-
-**一键主题切换**：ConfigProvider 新增 `theme` 属性
-
-```typescript
-// 使用示例
-<ConfigProvider theme="dark">
-  {/* 组件内容 */}
-</ConfigProvider>
-```
-
-**相关优化**：
-- 缩小主题文件体积（v2.9.0）
-
----
-
-### 3. ESM 打包支持（v2.1.7）
+### 1. ESM 打包支持（v2.1.7）
 
 **重大架构升级**：
 - 组件实现 ESM 方式打包，支持 tree-shaking
@@ -62,7 +30,7 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 
 ---
 
-### 4. Circle 组件重构（v2.3.0、v2.3.9）
+### 2. Circle 组件重构（v2.3.0、v2.3.9）
 
 **重构历程**：
 - v2.3.0：使用 canvas 重构，新增 `mode`、`round` 属性
@@ -77,6 +45,38 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 - 修复模糊问题
 - 修复 flex 布局下初始化宽度 100% 问题
 - 修复外部盒子被挤压导致圆环部分被隐藏问题
+
+---
+
+### 3. Picker 组件 3D 重构（v2.7.0）
+
+**重大更新**：Picker 组件完全重构，带来革命性体验提升
+
+- ✨ **3D 视觉效果**：实现类似 iOS 原生的真实 3D 滚动效果
+- ✨ **循环滚动能力**：新增 `loop` 属性，支持无限滚动
+- ✨ **性能优化**：重构实现原理，大幅提升滚动性能
+- ✨ **新增属性**：
+  - `loop`：开启循环滚动
+  - `full-height`：全高度显示
+  - `changeAnimation`：控制动画开关（v2.2.0）
+
+**影响范围**：DateTimePicker 同步支持循环滚动能力
+
+---
+
+### 4. 主题系统升级（v2.8.0）
+
+**一键主题切换**：ConfigProvider 新增 `theme` 属性
+
+```typescript
+// 使用示例
+<ConfigProvider theme="dark">
+  {/* 组件内容 */}
+</ConfigProvider>
+```
+
+**相关优化**：
+- 缩小主题文件体积（v2.9.0）
 
 ---
 
