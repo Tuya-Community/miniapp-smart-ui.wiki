@@ -236,21 +236,83 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 
 ---
 
-## 🎨 UI 标准对齐
+## 🎨 UI 设计标准对齐
 
-### 组件样式统一调整
+2025 年度，SmartUI 持续对齐涂鸦小程序 UI 设计标准，以下组件已完成对齐或进行了样式调整：
 
-**v2.6.0**：
-- action-sheet：调整分割线以及边距，安全距离样式
-- calendar：调整样式，新增 header-icon-color 属性
-- toast：调整样式，新增 `--toast-min-width` CSS 变量
+### 完整重构对齐（v2.0.0）
 
-**v2.5.0**：
-- switch：对齐组件 UI 设计稿，调整尺寸样式
-- skeleton：优化动画效果
+以下组件在 v2.0.0 版本进行了完整的 UI 对齐设计稿和重构：
 
-**v2.3.7**：
-- switch：对齐组件 UI 设计稿，调整尺寸样式
+- **field**：UI 对齐设计稿 & 重构
+- **tab**：UI 对齐设计稿 & 重构
+- **search**：UI 对齐设计稿 & 重构
+- **nav-bar**：UI 对齐设计稿 & 重构
+- **switch**：UI 对齐设计稿 & 重构
+- **toast**：UI 对齐设计稿 & 重构
+- **dropdown-menu**：UI 对齐设计稿 & 重构
+- **button**：UI 对齐设计稿 & 重构
+- **action-sheet**：UI 对齐设计稿 & 重构
+- **checkbox**：UI 对齐设计稿 & 重构
+- **radio**：UI 对齐设计稿 & 重构
+- **empty**：UI 对齐设计稿 & 重构
+
+### 持续对齐优化
+
+#### v2.9.0
+- **nav-bar**：对齐涂鸦 UI 标准
+  - `side-width` 默认值从 `mid` 调整为 `max`
+- **calendar**：对齐涂鸦 UI 标准
+  - 删除 `--calendar-day-disabled-color` CSS 变量
+  - 采用 `opacity` 实现禁用样式
+  - 修复深色模式禁用样式问题
+
+#### v2.7.3
+- **nav-bar**：对齐全新 UI 标准
+  - 新增 `side-width` 属性（min/mid/max）
+  - 新增 `--nav-bar-side-width-min`、`--nav-bar-side-width-max` CSS 变量
+  - 调整 `--nav-bar-side-width`、`--nav-bar-text-font-size`、`--nav-bar-text-font-weight` 默认值
+
+#### v2.7.1
+- **popup**：对齐 UI 标准
+  - 调整组件默认 `safe-area-inset-bottom` 为 `false`
+
+#### v2.7.0
+- **icon**：对齐 UI 标准
+  - 更新 `right`、`left`、`down`、`up` 图标样式
+
+#### v2.6.0
+- **action-sheet**：样式调整
+  - 调整分割线以及边距
+  - 调整安全距离样式
+- **calendar**：样式调整
+  - 新增 `header-icon-color` 属性
+  - 新增 `--calendar-header-icon-bg-color`、`--calendar-header-icon-color`、`--calendar-header-title-weight` CSS 变量
+- **toast**：样式调整
+  - 新增 `--toast-min-width` CSS 变量
+  - 弃用 `--toast-text-min-width` CSS 变量
+
+#### v2.5.0
+- **switch**：对齐组件 UI 设计稿
+  - 调整尺寸样式
+  - 改动组件布局
+  - `active-color` 和 `inactive-color` 支持传入渐变色
+- **skeleton**：优化动画效果
+
+#### v2.3.7
+- **switch**：对齐组件 UI 设计稿
+  - 调整尺寸样式
+
+### 对齐要点总结
+
+1. **NavBar**：全新 UI 标准，支持三种侧边宽度模式
+2. **Calendar**：禁用样式采用 opacity，支持深色模式
+3. **Switch**：尺寸样式对齐，支持渐变色背景
+4. **Popup**：默认关闭底部安全距离
+5. **Icon**：方向图标样式更新
+6. **ActionSheet/Toast/Calendar**：分割线、边距、安全距离等细节调整
+
+所有对齐工作均遵循涂鸦小程序移动端设计规范，确保组件库视觉风格统一。
 
 ---
 
