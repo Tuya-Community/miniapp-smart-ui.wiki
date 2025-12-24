@@ -249,12 +249,6 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 - 修复在 flex 布局下默认没有宽度的问题
 - 修复单位距离不受 fontStyle 属性控制问题
 
-**v2.6.2**：
-- 修复单位对齐问题
-
-**v2.6.1**：
-- 修复单位换行问题
-
 ---
 
 ### Calendar 组件修复
@@ -267,7 +261,6 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 
 **v2.2.1**：
 - 修复 type 属性动态切换时显示问题
-- 优化年选择的范围控制
 
 ---
 
@@ -357,11 +350,6 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 2. **图标引入方式**：v2.1.5 起禁止使用命名导入，需使用默认导入
 3. **NavBar**：v2.9.0 `side-width` 默认值从 `mid` 调整为 `max`
 4. **Popup/Calendar**：v2.7.0 默认底部安全距离关闭
-
-### 废弃属性
-
-- Circle 组件 `style` 属性废弃，使用 `customStyle` 替代（v2.1.7）
-- Toast `--toast-text-min-width` CSS 变量废弃，使用 `--toast-min-width`（v2.6.0）
 
 ---
 
