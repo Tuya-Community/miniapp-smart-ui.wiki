@@ -76,6 +76,7 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
   {/* 组件内容 */}
 </ConfigProvider>
 ```
+详细使用参考 [ConfigProvider 组件最佳实践](https://github.com/Tuya-Community/miniapp-smart-ui/wiki/ConfigProvider-%E7%BB%84%E4%BB%B6%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5) 
 
 **相关优化**：
 - 缩小主题文件体积（v2.9.0）
