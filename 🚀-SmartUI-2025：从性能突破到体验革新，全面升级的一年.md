@@ -82,6 +82,9 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 
 ## 🎨 UI 设计标准对齐
 
+[设计图纸链接](https://developer.tuya.com/material/smartui?comId=ui-share)  
+<img width="1788" height="893" alt="image" src="https://github.com/user-attachments/assets/7f129937-41bb-49d3-acf6-4707249208d4" />
+
 2025 年度，SmartUI 持续对齐涂鸦小程序 UI 设计标准，确保组件库视觉风格统一。以下为已完成对齐的组件及最终状态：
 
 ### 已完成完整重构对齐的组件
