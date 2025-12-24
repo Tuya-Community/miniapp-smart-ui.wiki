@@ -12,10 +12,12 @@
 
 ## 🎯 核心升级亮点
 
-### 1. ESM 打包支持（v2.1.7）
+### 1. 按需引入（v2.4.0）
 
-**重大架构升级**：
-- 组件实现 ESM 方式打包，支持 tree-shaking
+此功能可以去除多余的代码和样式文件后，SmartUI打包体积可以减少80%，优化后项目平均产物体积减少1.4MB（压缩前）！
+
+**升级内容**：
+- 组件实现 ESM 方式打包，支持 tree-shaking（v2.1.7）
 - `@tuya-miniapp/icons` 实现 ESM 方式打包
 - 配合 `SmartUIAutoImport` 插件实现按需引入（v2.4.0）
 
@@ -30,7 +32,10 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 
 ---
 
-### 2. Circle 组件重构（v2.3.0、v2.3.9）
+### 2. 更流畅还原的 Circle 组件（v2.3.0、v2.3.9）
+
+<img height="300" alt="image" src="https://github.com/user-attachments/assets/5469a151-3602-41de-b61d-9702e3f04c1c" /> <img height="300" alt="image" src="https://github.com/user-attachments/assets/cca5a968-c6d2-41ff-af61-f34f7b750cc4" />
+
 
 **重构历程**：
 - v2.3.0：使用 canvas 重构，新增 `mode`、`round` 属性
@@ -41,14 +46,11 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 - `customStyle`：自定义样式（v2.1.7）
 - `mask-color` 默认值从 `#ffffff` 改为 `transparent`（v2.8.0）
 
-**修复问题**：
-- 修复模糊问题
-- 修复 flex 布局下初始化宽度 100% 问题
-- 修复外部盒子被挤压导致圆环部分被隐藏问题
-
 ---
 
-### 3. Picker 组件 3D 重构（v2.7.0）
+### 3. 更流畅还原的 3D Picker 组件（v2.7.0）
+
+<img src="https://github.com/user-attachments/assets/4129d062-1147-4d30-8344-71aaa779ec45" height="180" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/860dbc3f-f6ce-41c1-899f-bcf8fdc5e5c0" height="180" style="display: inline-block;" />
 
 **重大更新**：Picker 组件完全重构，带来革命性体验提升
 
