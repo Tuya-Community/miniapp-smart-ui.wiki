@@ -88,18 +88,21 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 
 以下组件已完成 UI 设计稿对齐和重构，符合涂鸦小程序移动端设计规范：
 
-- **field**：表单输入组件，UI 对齐设计稿 & 重构
-- **tab**：标签页组件，UI 对齐设计稿 & 重构
-- **search**：搜索组件，UI 对齐设计稿 & 重构
-- **nav-bar**：导航栏组件，UI 对齐设计稿 & 重构
-- **switch**：开关组件，UI 对齐设计稿 & 重构，支持渐变色背景
-- **toast**：轻提示组件，UI 对齐设计稿 & 重构
-- **dropdown-menu**：下拉菜单组件，UI 对齐设计稿 & 重构
-- **button**：按钮组件，UI 对齐设计稿 & 重构
-- **action-sheet**：操作面板组件，UI 对齐设计稿 & 重构
-- **checkbox**：复选框组件，UI 对齐设计稿 & 重构
-- **radio**：单选框组件，UI 对齐设计稿 & 重构
-- **empty**：空状态组件，UI 对齐设计稿 & 重构
+- **field**：表单输入组件
+- **tab**：标签页组件
+- **search**：搜索组件
+- **nav-bar**：导航栏组件
+- **switch**：开关组件
+- **toast**：轻提示组件
+- **dropdown-menu**：下拉菜单组件
+- **button**：按钮组件
+- **action-sheet**：操作面板组件
+- **checkbox**：复选框组件
+- **radio**：单选框组件
+- **empty**：空状态组件
+- **picker**：滚动选择组件
+- **datetime-picker**：时间选择组件
+- **circle**：圆环进度条组件
 
 ### 关键组件对齐要点
 
