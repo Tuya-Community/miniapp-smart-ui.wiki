@@ -101,8 +101,8 @@ export default function Demo() {
 - 户外
 - ...  
 
-
-> 宠物猫砂、蓝牙食物秤、充电桩...；超100+个涂鸦公版接入SmartUI
+> 超100+个涂鸦公版接入SmartUI
+> 宠物猫砂、蓝牙食物秤、充电桩...
 
 <img width="250" alt="image" src="https://github.com/user-attachments/assets/cf056a4e-6010-4a81-912a-4e2a40e98cbc" />
 
