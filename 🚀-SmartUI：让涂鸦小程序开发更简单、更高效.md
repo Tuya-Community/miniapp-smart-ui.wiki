@@ -78,6 +78,9 @@ export default function Demo() {
 
 <img src="https://github.com/user-attachments/assets/4129d062-1147-4d30-8344-71aaa779ec45" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/860dbc3f-f6ce-41c1-899f-bcf8fdc5e5c0" width="250" style="display: inline-block;" />
 
+### 表单组件
+
+<img src="https://github.com/user-attachments/assets/ded282ee-9f31-4f9d-891f-da7932bbc183" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/cd6b3ee5-b08f-45ac-be3b-cd236687f9ff" width="250" style="display: inline-block;" /> <img src="https://github.com/user-attachments/assets/88a435d6-95f7-437f-92d1-44be0c58f709" width="250" style="display: inline-block;" /><img src="https://github.com/user-attachments/assets/1839bfe6-30ae-4056-9aa6-0d97a5e1003b" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/7bade96b-c527-443f-b8fd-ab35030f455e" width="250" style="display: inline-block;" /> <img src="https://github.com/user-attachments/assets/b57fb828-c3dc-4638-a4d7-438c1ba3101e" width="250" style="display: inline-block;" />
 
 ### 多种弹框
 
