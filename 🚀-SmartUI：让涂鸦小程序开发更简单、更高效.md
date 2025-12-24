@@ -76,7 +76,7 @@ export default function Demo() {
 
 真实3D滚动效果，类似 IOS 原生，且支持无限滚动的Picker，DateTimePicker
 
-<img src="https://github.com/user-attachments/assets/d00ea6ce-4f8b-48d7-97ae-d377f356ec9f" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/860dbc3f-f6ce-41c1-899f-bcf8fdc5e5c0" width="250" style="display: inline-block;" />
+<img src="https://github.com/user-attachments/assets/4129d062-1147-4d30-8344-71aaa779ec45" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/860dbc3f-f6ce-41c1-899f-bcf8fdc5e5c0" width="250" style="display: inline-block;" />
 
 
 ### 多种弹框
