@@ -70,7 +70,7 @@ export default function Demo() {
 
 ### 导航组件
 
-<img src="https://github.com/user-attachments/assets/89ee3b28-f3db-4b0a-84af-648294f3bacb" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/a223e51b-6f98-42ae-8905-37d63a5eec04" width="250" style="display: inline-block;" /> <img src="https://github.com/user-attachments/assets/d3fc8f0e-9f39-47a6-9240-64d08155ab64" width="250" style="display: inline-block; margin-right: 2%;" />
+<img src="https://github.com/user-attachments/assets/89ee3b28-f3db-4b0a-84af-648294f3bacb" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/a223e51b-6f98-42ae-8905-37d63a5eec04" width="250" style="display: inline-block;" /> <img src="https://github.com/user-attachments/assets/d3fc8f0e-9f39-47a6-9240-64d08155ab64" width="250" style="display: inline-block; margin-right: 2%;" /> <img src="https://github.com/user-attachments/assets/7042a950-3d24-4cbe-b8ce-d13121dfe7d8" width="250" style="display: inline-block;" /> <img src="https://github.com/user-attachments/assets/dde6a21a-1b19-4c88-9be7-b1ef69cb59f0" width="250" style="display: inline-block; margin-right: 2%;" />
 
 ### 3D 滚动选择器
 
