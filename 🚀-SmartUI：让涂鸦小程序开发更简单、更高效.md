@@ -159,7 +159,7 @@ export default function Demo() {
 - 📦 [GitHub 仓库](https://github.com/Tuya-Community/ray-smart-ui)
 - 💬 [社区论坛](https://www.tuyaos.com/viewforum.php?f=10)
 - 🎨 [物料市场](https://developer.tuya.com/material/library_oHEKLjj0/?lang=zh)
-- 📝 [更新日志](https://developer.tuya.com/material/smartui?comId=help-changelog&appType=miniapp)
+- 📝 [更新日志](https://developer.tuya.com/material/smartui?comId=help-changelog)
 
 ## 🔍 预览体验
 
@@ -174,7 +174,6 @@ export default function Demo() {
 ```bash
 # 克隆仓库
 git clone https://github.com/Tuya-Community/ray-smart-ui
-
 
 # 安装依赖
 yarn install
