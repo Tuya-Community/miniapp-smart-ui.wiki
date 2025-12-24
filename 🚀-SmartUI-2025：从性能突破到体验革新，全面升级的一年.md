@@ -44,7 +44,7 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 **新增能力**：
 - `angle-offset`：设置半圆类型起始角度偏移（v2.8.0）
 - `customStyle`：自定义样式（v2.1.7）
-- `mask-color` 默认值从 `#ffffff` 改为 `transparent`（v2.8.0）
+- `mask-color` 默认值从 `#ffffff` 改为 `transparent` 支持背景透明（v2.8.0）
 
 ---
 
@@ -77,9 +77,6 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 </ConfigProvider>
 ```
 详细使用参考 [ConfigProvider 组件最佳实践](https://github.com/Tuya-Community/miniapp-smart-ui/wiki/ConfigProvider-%E7%BB%84%E4%BB%B6%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5) 
-
-**相关优化**：
-- 缩小主题文件体积（v2.9.0）
 
 ---
 
