@@ -224,6 +224,9 @@ import Sun from '@tuya-miniapp/icons/dist/svg/Sun'
 
 ### Popover（v2.3.0）
 
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/c476b937-1570-4b6e-8e6c-f232ee412297" />
+
+
 **功能特性**：
 - 气泡弹框组件
 - 支持自定义触发方式（`trigger` 属性，v2.5.0）
