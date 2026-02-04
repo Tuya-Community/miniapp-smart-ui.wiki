@@ -6,7 +6,7 @@
 
 ## 一、组件结构说明
 
-SmartUI 基于 Web Component，每个组件外层都有一个 **行内容器**，标签形如：`{组件名}-index-{随机数}`，可视为一个普通的行内 `view`。
+SmartUI 基于 Web Component，每个组件外层都有一个 **行内容器**，标签形如：`{组件名}-index-{随机字符}`，可视为一个普通的行内 `view`。
 
 以 NavBar 为例，在 Ray 上的 DOM 结构为：
 
