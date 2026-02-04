@@ -147,10 +147,11 @@ customStyle 属性可以理解为组件根元素（不包括外层的Web Compone
   }}
 />
 ```
-<img width="1051" height="316" alt="image" src="https://github.com/user-attachments/assets/7e8c7122-4900-4e8a-b3e9-f5e9678d2878" />
+<img width="1051" height="316" alt="image" src="https://github.com/user-attachments/assets/7e8c7122-4900-4e8a-b3e9-f5e9678d2878" />  
 
+这也是一种透过外层容器节点直接修改组件内部元素的好方法！
 
-### 3.4. 判断覆盖的属性来自哪里
+### 3.4. 判断覆盖 CSS 来自哪里
 
 组件自身样式  
 <img width="313" height="90" alt="image" src="https://github.com/user-attachments/assets/702d3d1a-17b1-4050-9ebe-9216fe64552b" />  
@@ -164,6 +165,65 @@ less
 * less 全局覆盖（无随机字符串）：`.{组件class}`
 * CSS module 局部覆盖: `.{局部覆盖外层class}__{随机字符串} .{组件class} `
 
+## 4. CSS 变量覆盖（推荐）
+
+当然最推荐的还是结合 CSS 变量覆盖使用，组件内部提供了丰富的预留 CSS 变量，其不会受 class 的样式隔离影响，可以直接命中对应的属性
+
+### 4.1. 全局修改
+
+直接在 less 或者 某些组件的上层 less 内设置 CSS 变量的值，其可以直接修改对应组件的CSS属性：  
+
+```app.less
+:root {
+  --nav-bar-background-color: red;
+}
+```
+
+<img width="1026" height="230" alt="image" src="https://github.com/user-attachments/assets/dc8fcf65-ce48-44e4-b948-f8226e1c45cc" />
+
+
+### 4.2. 局部修改
+
+局部修改建议搭配 className 使用，直接绑定对应的 class 然后在 class 下定制 CSS 变量的值即可
+
+```jsx
+<NavBar title="Smart UI 首页" className="myNavBar" />
+```
+app.less
+```css
+.myNavBar {
+  --nav-bar-background-color: red;
+}
+```
+
+---
+
+在 CSS module 下也是如此
+
+```jsx
+<NavBar title="Smart UI 首页" className={styles.myNavBar} />
+```
+index.module.less
+```css
+.myNavBar {
+  --nav-bar-background-color: red;
+}
+```
+
+--- 
+也可以配合 ConfigProvider 使用：
+
+```jsx
+<ConfigProvider
+  themeVars={{
+    navBarBackgroundColor: 'red',
+  }}
+>
+  <NavBar title="Smart UI 首页" />
+</ConfigProvider>
+```
+
+详细的使用可以参考 
 
 
 
