@@ -223,8 +223,7 @@ index.module.less
 </ConfigProvider>
 ```
 
-详细的使用可以参考 
-
+详细的使用可以参考: (ConfigProvider 组件最佳实践)[https://github.com/Tuya-Community/miniapp-smart-ui/wiki/ConfigProvider-%E7%BB%84%E4%BB%B6%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5]
 
 
 
