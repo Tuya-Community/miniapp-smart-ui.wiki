@@ -6,7 +6,12 @@
 
 ## 一、组件结构说明
 
-SmartUI 基于 Web Component，每个组件外层都有一个 **行内容器**，标签形如：`{组件名}-index-{随机字符}`，可视为一个普通的行内 `view`。
+SmartUI 基于 Web Component，Ray 在编译时会为每个原生组件外层生成唯一的标签名，命名规则为：{组件目录名}-{文件名}-{路径哈希}，其中路径哈希是组件完整路径的 MD5 值（取前6位），用于确保不同来源的同名组件不会产生冲突。例如：  
+
+- 项目自定义组件：src/components/nav-bar/index → nav-bar-index-abc123  
+- npm 包组件：node_modules/@tuya-miniapp/smart-ui/dist/nav-bar/index → nav-bar-index-404ec1  
+
+所以SmartUI组件外层都有一个 **行内容器**，可视为一个普通的行内 `view`。  
 
 以 NavBar 为例，在 Ray 上的 DOM 结构为：
 
@@ -14,13 +19,14 @@ SmartUI 基于 Web Component，每个组件外层都有一个 **行内容器**�
 
 ```html
 <nav-bar-index-404ec1>
+  <!-- 组件内部内容 -->
   <view class="smart-nav-bar">
-    <!-- 组件内部内容 -->
+  ...
   </view>
 </nav-bar-index-404ec1>
 ```
 
-**要点**：样式要生效，需作用到内部的 `view` 等节点，而非仅作用在外层自定义元素上。
+**要点**：样式要生效，需作用到内部的 `view` 等节点，而非仅作用在外层组件标签上。
 
 ---
 
@@ -30,7 +36,7 @@ SmartUI 基于 Web Component，每个组件外层都有一个 **行内容器**�
 
 ### 2.1 className
 
-**作用位置**：仅挂载在外层容器（如 `<nav-bar-index-404ec1>`）上，不直接作用到内部节点。
+**作用位置**：仅挂载在外层组件标签（如 `<nav-bar-index-404ec1>`）上，不直接作用到内部节点。
 
 若只给该节点设样式（如背景色），内部看不到效果：
 
@@ -60,7 +66,7 @@ SmartUI 基于 Web Component，每个组件外层都有一个 **行内容器**�
 
 <img width="1067" height="383" alt="image" src="https://github.com/user-attachments/assets/b95147ef-9997-47dc-9b78-a94c4de107d0" />
 
-**注意**：若在全局直接写 `.smart-nav-bar { ... }`，会因选择器权重低于组件内部样式而被覆盖，不推荐用 `!important`，建议通过上述「父 class + 子 class」或后文 CSS 变量方式覆盖。
+**注意**：若在全局直接写 `.smart-nav-bar { ... }`，会因选择器权重低于组件内部样式而被覆盖，但是也不推荐用 `!important`，建议通过上述「父 class + 子 class」或后文 CSS 变量方式覆盖。
 
 若使用 **CSS Modules**，内部 class 需用 `:global()` 包裹，否则会被编译成带 hash 的 class，无法命中组件内部：
 
@@ -107,7 +113,7 @@ SmartUI 基于 Web Component，每个组件外层都有一个 **行内容器**�
 - DOM 上可能仍显示 `custom-class`，实际样式已由传入的 class 生效，以最终渲染效果为准。
 - 注入的 class 权重低于组件自身 class，单独写 `.myNavBar { background-color: red }` 可能被覆盖，可放在父级选择器下（如 `.container .myNavBar`）提高权重。
 
-若去掉外层 `.container`，仅用 `customClass={styles.myNavBar}` 且全局只写 `.myNavBar`，可能无法覆盖：
+若去掉外层 `.container`，仅用 `customClass={styles.myNavBar}` 且全局只写 `.myNavBar`，会无法覆盖：
 
 <img width="1055" height="360" alt="image" src="https://github.com/user-attachments/assets/620142b7-f21b-4385-9054-07e34f03e4ce" />
 
@@ -115,7 +121,7 @@ SmartUI 基于 Web Component，每个组件外层都有一个 **行内容器**�
 
 ### 2.3 customStyle
 
-**作用位置**：组件**内部根元素**的内联样式（不包含外层 Web Component 节点）。因小程序限制不能直接用 `style` 属性，故命名为 `customStyle`。
+**作用位置**：组件**内部根元素**的内联样式（不包含外层组件标签）。因小程序限制不能直接用 `style` 属性，故命名为 `customStyle`。
 
 直接改内部根节点样式，无需关心 class 权重：
 
@@ -140,7 +146,7 @@ SmartUI 基于 Web Component，每个组件外层都有一个 **行内容器**�
 
 | 来源                   | 选择器特征                              |
 | ---------------------- | --------------------------------------- |
-| 组件自身样式           | `.c-{随机串}-{组件 class}`              |
+| SmartUI组件自身样式           | `.c-{随机串}-{组件 class}`              |
 | 项目内全局 less        | `.{组件 class}`（无随机串）             |
 | 项目内 CSS Module 覆盖 | `.{你的 class}__{随机串} .{组件 class}` |
 
