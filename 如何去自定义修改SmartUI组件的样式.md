@@ -6,7 +6,7 @@
 
 ## 一、组件结构说明
 
-SmartUI 基于 Web Component，Ray 在编译时会为每个原生组件外层生成唯一的标签名，命名规则为：{组件目录名}-{文件名}-{路径哈希}，其中路径哈希是组件完整路径的 MD5 值（取前6位），用于确保不同来源的同名组件不会产生冲突。例如：  
+SmartUI 基于 Web Component，Ray 在编译时会为每个原生组件外层生成唯一的标签名，命名规则为：`{组件目录名}-{文件名}-{路径哈希}`，其中路径哈希是组件完整路径的 MD5 值（取前6位），用于确保不同来源的同名组件不会产生冲突。例如：  
 
 - 项目自定义组件：src/components/nav-bar/index → nav-bar-index-abc123  
 - npm 包组件：node_modules/@tuya-miniapp/smart-ui/dist/nav-bar/index → nav-bar-index-404ec1  
