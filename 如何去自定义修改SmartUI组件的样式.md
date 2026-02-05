@@ -11,7 +11,7 @@ SmartUI 基于 Web Component，Ray 在编译时会为每个原生组件外层生
 - 项目自定义组件：src/components/nav-bar/index → nav-bar-index-abc123  
 - npm 包组件：node_modules/@tuya-miniapp/smart-ui/dist/nav-bar/index → nav-bar-index-404ec1  
 
-所以SmartUI组件外层都有一个 **行内容器**，可视为一个普通的行内 `view`。  
+所以SmartUI组件外层都有一个 **行内样式的标签**，可视为一个普通的行内 `view`。  
 
 以 NavBar 为例，在 Ray 上的 DOM 结构为：
 
