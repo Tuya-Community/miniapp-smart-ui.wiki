@@ -6,12 +6,12 @@
 
 ## 一、组件结构说明
 
-SmartUI 基于 Web Component，Ray 在编译时会为每个原生组件外层生成唯一的标签名，命名规则为：`{组件目录名}-{文件名}-{路径哈希}`，其中路径哈希是组件完整路径的 MD5 值（取前6位），用于确保不同来源的同名组件不会产生冲突。例如：  
+SmartUI 基于 Web Component，Ray 在编译时会为每个原生组件外层生成唯一的标签名，命名规则为：`{组件目录名}-{文件名}-{路径哈希}`，其中路径哈希是组件完整路径的 MD5 值（取前6位），用于确保不同来源的同名组件不会产生冲突。例如：
 
-- 项目自定义组件：src/components/nav-bar/index → nav-bar-index-abc123  
-- npm 包组件：node_modules/@tuya-miniapp/smart-ui/dist/nav-bar/index → nav-bar-index-404ec1  
+- 项目自定义组件：src/components/nav-bar/index → nav-bar-index-abc123
+- npm 包组件：node_modules/@tuya-miniapp/smart-ui/dist/nav-bar/index → nav-bar-index-404ec1
 
-所以SmartUI组件外层都有一个 **行内样式的标签**，可视为一个普通的行内 `view`。  
+所以SmartUI组件外层都有一个 **行内样式的标签**，可视为一个普通的行内 `view`。
 
 以 NavBar 为例，在 Ray 上的 DOM 结构为：
 
@@ -20,9 +20,7 @@ SmartUI 基于 Web Component，Ray 在编译时会为每个原生组件外层生
 ```html
 <nav-bar-index-404ec1>
   <!-- 组件内部内容 -->
-  <view class="smart-nav-bar">
-  ...
-  </view>
+  <view class="smart-nav-bar"> ... </view>
 </nav-bar-index-404ec1>
 ```
 
@@ -110,7 +108,7 @@ SmartUI 基于 Web Component，Ray 在编译时会为每个原生组件外层生
 
 **注意**：
 
-- DOM 上可能仍显示 `custom-class`，实际样式已由传入的 class 生效，以最终渲染效果为准。
+- DOM 上会仍显示 `custom-class`，实际样式已由传入的 class 生效，以最终渲染效果为准。
 - 注入的 class 权重低于组件自身 class，单独写 `.myNavBar { background-color: red }` 可能被覆盖，可放在父级选择器下（如 `.container .myNavBar`）提高权重。
 
 若去掉外层 `.container`，仅用 `customClass={styles.myNavBar}` 且全局只写 `.myNavBar`，会无法覆盖：
@@ -146,7 +144,7 @@ SmartUI 基于 Web Component，Ray 在编译时会为每个原生组件外层生
 
 | 来源                   | 选择器特征                              |
 | ---------------------- | --------------------------------------- |
-| SmartUI组件自身样式           | `.c-{随机串}-{组件 class}`              |
+| SmartUI组件自身样式    | `.c-{随机串}-{组件 class}`              |
 | 项目内全局 less        | `.{组件 class}`（无随机串）             |
 | 项目内 CSS Module 覆盖 | `.{你的 class}__{随机串} .{组件 class}` |
 
@@ -160,7 +158,7 @@ SmartUI 基于 Web Component，Ray 在编译时会为每个原生组件外层生
 
 ## 三、CSS 变量覆盖（推荐）
 
-组件内部预留了丰富的 **CSS 变量**，不受 class 隔离影响，可直接覆盖对应属性，**推荐优先使用**。
+组件内部预留了丰富的 **CSS 变量**, SmartUI 是不会定义这些 CSS 变量的值的，只是预留的空引用，所以开发者可以轻松在任何位置覆盖他们，不受 class 隔离影响，**推荐优先使用**。
 
 ### 3.1 全局修改
 
