@@ -66,6 +66,8 @@ SmartUI 基于 Web Component，Ray 在编译时会为每个原生组件外层生
 
 **注意**：若在全局直接写 `.smart-nav-bar { ... }`，会因选择器权重低于组件内部样式而被覆盖，但是也不推荐用 `!important`，建议通过上述「父 class + 子 class」或后文 CSS 变量方式覆盖。
 
+--- 
+
 若使用 **CSS Modules**，内部 class 需用 `:global()` 包裹，否则会被编译成带 hash 的 class，无法命中组件内部：
 
 ```jsx
